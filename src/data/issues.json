@@ -1,0 +1,2738 @@
+{
+  "generated": "2026-12-01T18:52:13.426Z",
+  "source": "Stamp-Collection-Inventory.xlsx",
+  "count": 99,
+  "issues": [
+    {
+      "slug": "fish",
+      "year": 1960,
+      "nameEn": "Fish",
+      "nameRo": "Pești",
+      "listNo1971": "662",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Pesti",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1960-fish.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1960 Fish, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "lenin-90th-birth-anniversary",
+      "year": 1960,
+      "nameEn": "Lenin, 90th birth anniversary",
+      "nameRo": "90 de ani de la nașterea lui Lenin",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet",
+      "perforation": "imperf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "90 ani de la nasterea lui Lenin",
+      "envelopeOnly": false,
+      "notes": "Filed in an envelope labelled 'idem colita' (souvenir sheet).",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1960-lenin.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1960 Lenin, 90th birth anniversary, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "stamp-day",
+      "year": 1960,
+      "nameEn": "Stamp Day, with A.F.R. labels",
+      "nameRo": "Ziua mărcii poștale românești (cu vinietă)",
+      "listNo1971": "660/661",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Block of 8 (45b + 55b with labels)",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Ziua marcii postale romanesti (cu vigneta)",
+      "envelopeOnly": false,
+      "notes": "Block of eight, 45 bani and 55 bani values with A.F.R. labels attached.",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/c/1960-stamp-day.jpg",
+          "kind": "photo",
+          "caption": "Block of eight with labels",
+          "alt": "Romania 1960 Stamp Day, with A.F.R. labels, block of eight with labels"
+        }
+      ]
+    },
+    {
+      "slug": "world-federation-of-democratic-youth",
+      "year": 1960,
+      "nameEn": "World Federation of Democratic Youth (F.M.T.D.)",
+      "nameRo": "F.M.T.D.",
+      "formats": [],
+      "formatNote": "Envelope only",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "F.M.T.D.",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1960-fmtd-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1960 World Federation of Democratic Youth (F.M.T.D.), original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "5th-world-trade-union-congress-moscow",
+      "year": 1961,
+      "nameEn": "5th World Trade Union Congress, Moscow",
+      "nameRo": "Al V-lea Congres Sindical Mondial",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4 (margin 'Moscova')",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Al V-lea Congres Sindical Mondial",
+      "envelopeOnly": false,
+      "notes": "Blocks of four with the margin inscription 'Moscova'. In the box they are followed by envelopes labelled 'idem colita' and 'idem nedantelat'.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1961-trade-union.jpg",
+          "kind": "photo",
+          "caption": "Block of four with the margin inscription Moscova",
+          "alt": "Romania 1961 5th World Trade Union Congress, Moscow, block of four with the margin inscription Moscova"
+        }
+      ]
+    },
+    {
+      "slug": "bucharest-botanical-garden-centenary",
+      "year": 1961,
+      "nameEn": "Bucharest Botanical Garden centenary",
+      "nameRo": "Centenarul Grădinii Botanice București",
+      "listNo1971": "682/683/684",
+      "formats": [
+        "block",
+        "souvenir-sheet"
+      ],
+      "formatNote": "Blocks of 4 (all values) + souvenir sheet",
+      "perforation": "perf+imperf",
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Centenarul gradinii botanice Bucuresti",
+      "envelopeOnly": false,
+      "notes": "Held perforated and imperforate, plus the souvenir sheet. The envelopes carry list numbers 682, 683 and 684 and the notes 'idem nedantelat' (imperforate) and 'idem colita' (souvenir sheet).",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1961-botanical-ss.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1961 Bucharest Botanical Garden centenary, souvenir sheet"
+        },
+        {
+          "src": "img/c/1961-botanical.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1961 Bucharest Botanical Garden centenary, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "george-enescu-festival",
+      "year": 1961,
+      "nameEn": "George Enescu Festival",
+      "nameRo": "Festivalul George Enescu",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks (10b, 20b, 55b, 60b)",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "Festival Enescu",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/c/1961-enescu.jpg",
+          "kind": "photo",
+          "caption": "Block",
+          "alt": "Romania 1961 George Enescu Festival, block"
+        }
+      ]
+    },
+    {
+      "slug": "navy-tomis-hydrofoil",
+      "year": 1961,
+      "nameEn": "Navy, 'Tomis' hydrofoil",
+      "nameRo": "Marina",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Block 55b",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Marina",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1961-marina.jpg",
+          "kind": "photo",
+          "caption": "Block",
+          "alt": "Romania 1961 Navy, 'Tomis' hydrofoil, block"
+        }
+      ]
+    },
+    {
+      "slug": "4th-bucharest-sample-fair",
+      "year": 1962,
+      "nameEn": "4th Bucharest Sample Fair",
+      "nameRo": "Al IV-lea Pavilion de Mostre",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Al IV-lea Pavilion de Mostre",
+      "envelopeOnly": false,
+      "notes": "Blocks of four with domestic-goods motifs. One block reads 'Al IV-lea Pavilion de Mostre, București 1962'.",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/c/1962-sample-fair.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1962 4th Bucharest Sample Fair, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "handball",
+      "year": 1962,
+      "nameEn": "Handball",
+      "nameRo": "Handbal",
+      "formats": [],
+      "formatNote": "Envelope only",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Handbal",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1962-handball-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1962 Handball, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "handball-world-championship-overprint",
+      "year": 1962,
+      "nameEn": "Handball World Championship overprint",
+      "nameRo": "Handbal (supratipar)",
+      "listNo1971": "704",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Block of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Handbal (supratipar)",
+      "envelopeOnly": false,
+      "notes": "Block of four with the overprint 'Campionat Mondial'.",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/c/1962-handball.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1962 Handball World Championship overprint, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "caragiale-50-years",
+      "year": 1962,
+      "nameEn": "I. L. Caragiale, 50 years since his death",
+      "nameRo": "50 de ani de la moartea lui I. L. Caragiale",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "50 ani de la moarte Caragiale",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1962-caragiale.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1962 I. L. Caragiale, 50 years since his death, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "republic-15th-anniversary",
+      "year": 1962,
+      "nameEn": "Republic, 15th anniversary",
+      "nameRo": "A 15-a aniversare a R.P.R.",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Block 1.55L",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "A 15-a aniversare RPR",
+      "envelopeOnly": false,
+      "notes": "",
+      "zumstein": "2215",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1962-republic.jpg",
+          "kind": "photo",
+          "caption": "Block",
+          "alt": "Romania 1962 Republic, 15th anniversary, block"
+        }
+      ]
+    },
+    {
+      "slug": "savings-bank-cec",
+      "year": 1962,
+      "nameEn": "Savings bank (C.E.C.)",
+      "nameRo": "C.E.C.",
+      "listNo1971": "691",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4 (40b, 55b)",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "C.E.C.",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1962-cec.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1962 Savings bank (C.E.C.), block of four"
+        }
+      ]
+    },
+    {
+      "slug": "stamp-day",
+      "year": 1962,
+      "nameEn": "Stamp Day",
+      "nameRo": "Ziua mărcii poștale românești",
+      "formats": [],
+      "formatNote": "Envelope only",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Ziua marcii postale romanesti",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1962-stamp-day-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1962 Stamp Day, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "uefa-junior-football-tournament-overprint",
+      "year": 1962,
+      "nameEn": "UEFA junior football tournament overprint",
+      "nameRo": "Turneul U.E.F.A.",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Block 2L (overprint)",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Turneul U.E.F.A.",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1962-football.jpg",
+          "kind": "photo",
+          "caption": "Block",
+          "alt": "Romania 1962 UEFA junior football tournament overprint, block"
+        }
+      ]
+    },
+    {
+      "slug": "water-sports",
+      "year": 1962,
+      "nameEn": "Water sports",
+      "nameRo": "Sporturi nautice",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Sporturi nautice",
+      "envelopeOnly": false,
+      "notes": "The envelope is marked 'dantelate' (perforated).",
+      "zumstein": "2151-2158",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1962-water-sports.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1962 Water sports, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "world-youth-festival-helsinki",
+      "year": 1962,
+      "nameEn": "World Youth Festival, Helsinki",
+      "nameRo": "Festivalul de la Helsinki",
+      "formats": [],
+      "formatNote": "Envelope only",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Festivalul Helsinki",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1962-helsinki-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1962 World Youth Festival, Helsinki, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "fao-freedom-from-hunger-campaign",
+      "year": 1963,
+      "nameEn": "FAO Freedom from Hunger campaign",
+      "nameRo": "Campania mondială împotriva foametei",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Campania mondiala impotriva foametei",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1963-fao.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1963 FAO Freedom from Hunger campaign, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "luna-4-moon-probe",
+      "year": 1963,
+      "nameEn": "Luna 4 moon probe",
+      "nameRo": "Luna IV",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Block 55b",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "space",
+      "quantityNote": "",
+      "envelopeLabel": "Luna IV",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1963-luna4.jpg",
+          "kind": "photo",
+          "caption": "Block",
+          "alt": "Romania 1963 Luna 4 moon probe, block"
+        }
+      ]
+    },
+    {
+      "slug": "world-womens-congress-moscow",
+      "year": 1963,
+      "nameEn": "World Women's Congress, Moscow",
+      "nameRo": "Congresul mondial al femeilor, Moscova",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks 55b",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Congresul mondial al femeilor - Moscova",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1963-women.jpg",
+          "kind": "photo",
+          "caption": "Block",
+          "alt": "Romania 1963 World Women's Congress, Moscow, block"
+        }
+      ]
+    },
+    {
+      "slug": "constanta-aquarium",
+      "year": 1964,
+      "nameEn": "Constanța Aquarium",
+      "nameRo": "Acvariul de la Constanța",
+      "listNo1971": "746",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Acvariul de la Constanta",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1964-aquarium.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1964 Constanța Aquarium, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "equestrian-sports",
+      "year": 1964,
+      "nameEn": "Equestrian sports",
+      "nameRo": "Hipism",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4 (margin 'SM 1964')",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Hipism",
+      "envelopeOnly": false,
+      "notes": "Blocks of four with the margin inscription 'SM 1964'.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1964-hipica.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1964 Equestrian sports, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "space-navigation",
+      "year": 1964,
+      "nameEn": "Space navigation",
+      "nameRo": "Navigația cosmică",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet (numbered)",
+      "perforation": "imperf",
+      "perforationNote": "",
+      "theme": "space",
+      "quantityNote": "",
+      "envelopeLabel": "Navigatia cosmica - colita",
+      "envelopeOnly": false,
+      "notes": "Numbered imperforate souvenir sheet.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1964-space.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1964 Space navigation, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "tokyo-olympics",
+      "year": 1964,
+      "nameEn": "Tokyo Olympics",
+      "nameRo": "Jocurile Olimpice de la Tokio",
+      "listNo1971": "754",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet",
+      "perforation": "imperf",
+      "perforationNote": "",
+      "theme": "olympics",
+      "quantityNote": "3 souvenir sheets (envelope label, dated 20.09.64)",
+      "envelopeLabel": "Jocurile Olimpice de la Tokio - colita",
+      "envelopeOnly": false,
+      "notes": "Imperforate souvenir sheet. The envelope label is dated 20.09.64.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1964-tokyo.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1964 Tokyo Olympics, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "cluj-botanical-garden",
+      "year": 1965,
+      "nameEn": "Cluj Botanical Garden",
+      "nameRo": "Grădina Botanică Cluj",
+      "formats": [],
+      "formatNote": "Envelope only",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Gradina Botanica Cluj",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1965-cluj-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1965 Cluj Botanical Garden, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "cultural-anniversaries",
+      "year": 1965,
+      "nameEn": "Cultural anniversaries",
+      "nameRo": "Aniversări culturale",
+      "listNo1971": "768 (probable)",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4 (20b, 1.60)",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Aniversari culturale",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/c/1965-cultural.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1965 Cultural anniversaries, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "european-shooting-championships",
+      "year": 1965,
+      "nameEn": "European Shooting Championships",
+      "nameRo": "Campionatele europene de tir",
+      "listNo1971": "773/774",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf+imperf",
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Campionatele europene de tir",
+      "envelopeOnly": false,
+      "notes": "Held perforated and imperforate. The envelopes are numbered 773 'dantelat' (perforated) and 774 'nedantelat' (imperforate), matching the 1971 price list.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1965-shooting-imperf.jpg",
+          "kind": "photo",
+          "caption": "Imperforate block of four",
+          "alt": "Romania 1965 European Shooting Championships, imperforate block of four"
+        },
+        {
+          "src": "img/1965-shooting-perf.jpg",
+          "kind": "photo",
+          "caption": "Perforated block of four",
+          "alt": "Romania 1965 European Shooting Championships, perforated block of four"
+        },
+        {
+          "src": "issues/1965-shooting-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1965 European Shooting Championships, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "hunting-dogs",
+      "year": 1965,
+      "nameEn": "Hunting dogs",
+      "nameRo": "Câini de vânătoare",
+      "listNo1971": "786",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Caini de vinatoare",
+      "envelopeOnly": false,
+      "notes": "The envelope label notes 'lipsește o valoare' (one value missing).",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1965-dogs.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1965 Hunting dogs, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "iron-gates-hydro-electric-project",
+      "year": 1965,
+      "nameEn": "Iron Gates hydro-electric project",
+      "nameRo": "Porțile de Fier",
+      "listNo1971": "769/770",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheets 4L, stacks",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "Several stacks",
+      "envelopeLabel": "Portile de Fier",
+      "envelopeOnly": false,
+      "notes": "Joint issue of Romania and Yugoslavia. Held as stacks of 4 lei souvenir sheets.",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/1965-iron-gates.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1965 Iron Gates hydro-electric project, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "itu-centenary",
+      "year": 1965,
+      "nameEn": "ITU centenary",
+      "nameRo": "Centenarul U.I.T.",
+      "listNo1971": "780",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Block 1.75L",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "U.I.T.",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1965-itu.jpg",
+          "kind": "photo",
+          "caption": "Block",
+          "alt": "Romania 1965 ITU centenary, block"
+        }
+      ]
+    },
+    {
+      "slug": "migratory-game-birds",
+      "year": 1965,
+      "nameEn": "Migratory game birds",
+      "nameRo": "Vânatul migrator",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks 20b, 40b",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Vinatul migrator",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1965-migratory.jpg",
+          "kind": "photo",
+          "caption": "Block",
+          "alt": "Romania 1965 Migratory game birds, block"
+        }
+      ]
+    },
+    {
+      "slug": "ranger-9-overprint",
+      "year": 1965,
+      "nameEn": "Ranger 9 overprint",
+      "nameRo": "Ranger 9 (supratipar)",
+      "listNo1971": "771",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Block of 5",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "space",
+      "quantityNote": "",
+      "envelopeLabel": "Ranger 9 (supratipar)",
+      "envelopeOnly": false,
+      "notes": "Block of five with the Ranger 9 overprint.",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/c/1965-ranger9.jpg",
+          "kind": "photo",
+          "caption": "Block",
+          "alt": "Romania 1965 Ranger 9 overprint, block"
+        }
+      ]
+    },
+    {
+      "slug": "spartakiad",
+      "year": 1965,
+      "nameEn": "Spartakiad",
+      "nameRo": "Spartachiada",
+      "listNo1971": "782",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Spartachiada",
+      "envelopeOnly": false,
+      "notes": "Values for canoeing, football, gymnastics, athletics and tourism.",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/c/1965-spartachiad.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1965 Spartakiad, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "stamp-day",
+      "year": 1965,
+      "nameEn": "Stamp Day",
+      "nameRo": "Ziua mărcii",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Ziua marcii",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1965-stamp-day.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1965 Stamp Day, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "vasile-alecsandri-75-years",
+      "year": 1965,
+      "nameEn": "Vasile Alecsandri, 75 years since his death",
+      "nameRo": "75 de ani de la moartea lui V. Alecsandri",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Block 55b",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "75 de ani de la moartea lui V. Alecsandri",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1965-alecsandri.jpg",
+          "kind": "photo",
+          "caption": "Block",
+          "alt": "Romania 1965 Vasile Alecsandri, 75 years since his death, block"
+        }
+      ]
+    },
+    {
+      "slug": "aquatic-plants",
+      "year": 1966,
+      "nameEn": "Aquatic plants",
+      "nameRo": "Plante subacvatice",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Plante subacvatice",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1966-aquatic.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1966 Aquatic plants, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "chess-olympiad-havana",
+      "year": 1966,
+      "nameEn": "Chess Olympiad, Havana",
+      "nameRo": "Olimpiada de șah, Cuba 1966",
+      "listNo1971": "787",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Olimpiada de sah Cuba 1966",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1966-chess.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1966 Chess Olympiad, Havana, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "cultural-anniversaries-i",
+      "year": 1966,
+      "nameEn": "Cultural anniversaries I",
+      "nameRo": "Aniversări culturale I",
+      "listNo1971": "797",
+      "formats": [],
+      "formatNote": "Envelope + large envelope",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Aniversari culturale I",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1966-cultural-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1966 Cultural anniversaries I, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "folk-dances",
+      "year": 1966,
+      "nameEn": "Folk dances",
+      "nameRo": "Dansuri populare",
+      "listNo1971": "792",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Dansuri populare",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/c/1966-dances.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1966 Folk dances, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "football-world-cup-england",
+      "year": 1966,
+      "nameEn": "Football World Cup, England",
+      "nameRo": "Campionatul mondial de fotbal",
+      "listNo1971": "794",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 10L (numbered)",
+      "perforation": "imperf",
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Campionatul mondial de fotbal - colita",
+      "envelopeOnly": false,
+      "notes": "Numbered 10 lei souvenir sheet.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1966-world-cup.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1966 Football World Cup, England, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "gheorghiu-dej",
+      "year": 1966,
+      "nameEn": "Gheorghe Gheorghiu-Dej, one year since his death",
+      "nameRo": "Gh. Gheorghiu-Dej",
+      "listNo1971": "790",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheets, 2 types (numbered)",
+      "perforation": "imperf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Gh. Gheorghiu-Dej - colita",
+      "envelopeOnly": false,
+      "notes": "Numbered souvenir sheets in two types.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1966-dej.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1966 Gheorghe Gheorghiu-Dej, one year since his death, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "romanian-academy-centenary",
+      "year": 1966,
+      "nameEn": "Romanian Academy centenary",
+      "nameRo": "Centenarul Academiei",
+      "formats": [],
+      "formatNote": "Large envelope",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Centenarul Academiei",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1966-academy-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1966 Romanian Academy centenary, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "songbirds",
+      "year": 1966,
+      "nameEn": "Songbirds",
+      "nameRo": "Păsări cântătoare",
+      "listNo1971": "796",
+      "formats": [],
+      "formatNote": "Envelope + large envelope",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Pasarile cintatoare",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1966-songbirds.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1966 Songbirds, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "birds-of-prey",
+      "year": 1967,
+      "nameEn": "Birds of prey",
+      "nameRo": "Păsări de pradă",
+      "formats": [],
+      "formatNote": "Envelope only",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Pasari de prada",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1967-birds-prey-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1967 Birds of prey, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "carpathian-flora",
+      "year": 1967,
+      "nameEn": "Carpathian flora",
+      "nameRo": "Flora carpatină",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Flora carpatina",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1967-flora.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1967 Carpathian flora, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "constantin-brancusi",
+      "year": 1967,
+      "nameEn": "Constantin Brâncuși, 10 years since his death",
+      "nameRo": "10 ani de la moartea lui C. Brâncuși",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "10 ani de la moartea lui C. Brancusi",
+      "envelopeOnly": false,
+      "notes": "Full sheets showing Brâncuși sculptures, including the Endless Column and The Kiss.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1967-brancusi.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1967 Constantin Brâncuși, 10 years since his death, full sheet"
+        },
+        {
+          "src": "issues/1967-constantin-brancusi-sheet-gate-green.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, gate motif in green",
+          "alt": "Romania 1967 Constantin Brâncuși, 10 years since his death, full sheet, gate motif in green"
+        },
+        {
+          "src": "issues/1967-constantin-brancusi-sheet-head-green.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, sculpted head in green",
+          "alt": "Romania 1967 Constantin Brâncuși, 10 years since his death, full sheet, sculpted head in green"
+        }
+      ]
+    },
+    {
+      "slug": "expo-67-montreal",
+      "year": 1967,
+      "nameEn": "Expo 67 Montreal",
+      "nameRo": "Expo 67 Montreal",
+      "formats": [
+        "sheet",
+        "block"
+      ],
+      "formatNote": "Full sheets, block 2L",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Expo 67 Montreal",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1967-expo.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1967 Expo 67 Montreal, full sheet"
+        },
+        {
+          "src": "issues/1967-expo-67-montreal-sheet-blue.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, blue value",
+          "alt": "Romania 1967 Expo 67 Montreal, full sheet, blue value"
+        },
+        {
+          "src": "issues/1967-expo-67-montreal-sheet-purple-teal.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, purple and teal value",
+          "alt": "Romania 1967 Expo 67 Montreal, full sheet, purple and teal value"
+        }
+      ]
+    },
+    {
+      "slug": "historic-monuments",
+      "year": 1967,
+      "nameEn": "Historic monuments",
+      "nameRo": "Monumente istorice",
+      "listNo1971": "812",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Monumente istorice",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1967-monuments.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1967 Historic monuments, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "international-tourist-year",
+      "year": 1967,
+      "nameEn": "International Tourist Year",
+      "nameRo": "Anul Internațional al Turismului",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 5L (numbered)",
+      "perforation": "imperf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "Hundreds",
+      "envelopeLabel": "Anul international al turismului",
+      "envelopeOnly": false,
+      "notes": "Issued imperforate only. Numbered 5 lei souvenir sheet, held in large numbers.",
+      "michel": "Bl. 63",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1967-tourist-year.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1967 International Tourist Year, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "republic-20th-anniversary",
+      "year": 1967,
+      "nameEn": "Republic, 20th anniversary",
+      "nameRo": "Aniversarea Republicii",
+      "formats": [],
+      "formatNote": "Large envelope",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "25 sets of four values (envelope label)",
+      "envelopeLabel": "Aniversarea Republicii",
+      "envelopeOnly": true,
+      "notes": "The large envelope lists the values 1.75, 1.60, 0.55 and 0.40 and is marked 'verificat 4 august 1968' (checked 4 August 1968).",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1967-republic.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1967 Republic, 20th anniversary, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "ten-years-of-space-exploration",
+      "year": 1967,
+      "nameEn": "Ten years of space exploration",
+      "nameRo": "10 ani de cosmonautică",
+      "listNo1971": "808",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 6, blocks 5L, 25b",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "space",
+      "quantityNote": "",
+      "envelopeLabel": "10 ani cosmonautica - 6 serii",
+      "envelopeOnly": false,
+      "notes": "Envelope label: '1967 10 ani cosmonautica 6 serii' (six sets).",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1967-cosmonautics.jpg",
+          "kind": "photo",
+          "caption": "Blocks",
+          "alt": "Romania 1967 Ten years of space exploration, blocks"
+        }
+      ]
+    },
+    {
+      "slug": "world-greco-roman-wrestling-championships",
+      "year": 1967,
+      "nameEn": "World Greco-Roman Wrestling Championships",
+      "nameRo": "Campionatele mondiale de lupte",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets (10b, 20b, 1.20L, 2L)",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Campionatele mondiale de lupte",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1967-wrestling.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1967 World Greco-Roman Wrestling Championships, full sheet"
+        },
+        {
+          "src": "issues/1967-world-greco-roman-wrestling-championships-sheet-1-20l.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, 1.20 lei",
+          "alt": "Romania 1967 World Greco-Roman Wrestling Championships, full sheet, 1.20 lei"
+        },
+        {
+          "src": "issues/1967-world-greco-roman-wrestling-championships-sheet-10b.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, 10 bani",
+          "alt": "Romania 1967 World Greco-Roman Wrestling Championships, full sheet, 10 bani"
+        },
+        {
+          "src": "issues/1967-world-greco-roman-wrestling-championships-sheet-20b.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, 20 bani",
+          "alt": "Romania 1967 World Greco-Roman Wrestling Championships, full sheet, 20 bani"
+        }
+      ]
+    },
+    {
+      "slug": "revolution-1848-120-years",
+      "year": 1968,
+      "nameEn": "1848 Revolution, 120 years",
+      "nameRo": "120 de ani de la revoluția din 1848",
+      "formats": [],
+      "formatNote": "Envelope only",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "120 ani de la revolutia din 1848",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1968-1848-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1968 1848 Revolution, 120 years, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "apollo-8",
+      "year": 1968,
+      "nameEn": "Apollo 8",
+      "nameRo": "Apollo 8",
+      "listNo1971": "858",
+      "formats": [],
+      "formatNote": "Envelope only",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "space",
+      "quantityNote": "",
+      "envelopeLabel": "Apollo 8",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1968-apollo8.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1968 Apollo 8, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "art-reproductions",
+      "year": 1968,
+      "nameEn": "Art reproductions",
+      "nameRo": "Reproduceri de artă",
+      "listNo1971": "834/835",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet (Titian 'Ecce Homo', probable) + large envelopes",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "Reproduceri de arta",
+      "envelopeOnly": false,
+      "notes": "Includes a souvenir sheet, probably Titian's 'Ecce Homo'.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1968-art.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1968 Art reproductions, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "aviasan-air-ambulance",
+      "year": 1968,
+      "nameEn": "Aviation, Aviasan air ambulance",
+      "nameRo": "Aviație - Aviasan",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Aviatie - Aviasan",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1968-aviasan.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1968 Aviation, Aviasan air ambulance, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "george-enescu-philharmonic-centenary",
+      "year": 1968,
+      "nameEn": "George Enescu Philharmonic centenary",
+      "nameRo": "Centenarul Filarmonicii George Enescu",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheet 55b",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Centenarul Filarmonicii George Enescu",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1968-philharmonic.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1968 George Enescu Philharmonic centenary, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "great-anniversaries",
+      "year": 1968,
+      "nameEn": "Great anniversaries",
+      "nameRo": "Mari aniversări",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Mari aniversari",
+      "envelopeOnly": false,
+      "notes": "Values include Mircea cel Bătrân and Ion Ionescu de la Brad.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1968-great-anniv.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1968 Great anniversaries, full sheet"
+        },
+        {
+          "src": "issues/1968-great-anniversaries-sheet-ionescu-de-la-brad-40b.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, Ion Ionescu de la Brad, 40 bani",
+          "alt": "Romania 1968 Great anniversaries, full sheet, Ion Ionescu de la Brad, 40 bani"
+        }
+      ]
+    },
+    {
+      "slug": "grenoble-winter-olympics",
+      "year": 1968,
+      "nameEn": "Grenoble Winter Olympics",
+      "nameRo": "Jocurile Olimpice de iarnă, Grenoble",
+      "listNo1971": "825",
+      "formats": [
+        "sheet",
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 5L + full sheets",
+      "perforation": "perf",
+      "perforationNote": "Souvenir sheet imperforate, sets perforated",
+      "theme": "olympics",
+      "quantityNote": "29 souvenir sheets (envelope label)",
+      "envelopeLabel": "Jocurile olimpice de iarna Grenoble - colita",
+      "envelopeOnly": false,
+      "notes": "The envelope label reads '29 buc a 5 lei': 29 souvenir sheets of 5 lei.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1968-grenoble.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1968 Grenoble Winter Olympics, full sheet"
+        },
+        {
+          "src": "issues/1968-grenoble-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1968 Grenoble Winter Olympics, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "mexico-city-olympics",
+      "year": 1968,
+      "nameEn": "Mexico City Olympics",
+      "nameRo": "Olimpiada de la Mexic",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 5L (numbered) + sets",
+      "perforation": "perf",
+      "perforationNote": "Souvenir sheet imperforate, sets perforated",
+      "theme": "olympics",
+      "quantityNote": "",
+      "envelopeLabel": "Olimpiada de la Mexic - colita",
+      "envelopeOnly": false,
+      "notes": "Numbered 5 lei souvenir sheet plus sets.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1968-mexico.jpg",
+          "kind": "photo",
+          "caption": "Numbered souvenir sheet",
+          "alt": "Romania 1968 Mexico City Olympics, numbered souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "national-costumes-i",
+      "year": 1968,
+      "nameEn": "National costumes I",
+      "nameRo": "Costume naționale I",
+      "listNo1971": "856",
+      "formats": [],
+      "formatNote": "Envelope (printed label)",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Costume nationale - I",
+      "envelopeOnly": true,
+      "notes": "Printed envelope label.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1968-costumes-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1968 National costumes I, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "stefan-luchian-centenary",
+      "year": 1968,
+      "nameEn": "Ștefan Luchian centenary",
+      "nameRo": "100 de ani de la nașterea pictorului Ștefan Luchian",
+      "listNo1971": "836",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 10L",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "100 ani de la nasterea pictorului Stefan Luchian - colita",
+      "envelopeOnly": false,
+      "notes": "10 lei souvenir sheet.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1968-luchian.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1968 Ștefan Luchian centenary, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "union-of-transylvania-50-years",
+      "year": 1968,
+      "nameEn": "Union of Transylvania, 50 years",
+      "nameRo": "Semicentenarul Unirii Transilvaniei",
+      "listNo1971": "854",
+      "formats": [
+        "sheet",
+        "souvenir-sheet"
+      ],
+      "formatNote": "Full sheets + souvenir sheet",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Semicentenarul unirii Transilvaniei - colita",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1968-transylvania.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1968 Union of Transylvania, 50 years, full sheet"
+        },
+        {
+          "src": "issues/1968-union-of-transylvania-50-years-sheets-55b-and-1-75l.jpg",
+          "kind": "scan",
+          "caption": "Full sheets, 55 bani and 1.75 lei",
+          "alt": "Romania 1968 Union of Transylvania, 50 years, full sheets, 55 bani and 1.75 lei"
+        }
+      ]
+    },
+    {
+      "slug": "apollo-12",
+      "year": 1969,
+      "nameEn": "Apollo 12",
+      "nameRo": "Apollo 12",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Sheetlet of 4 + labels",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "space",
+      "quantityNote": "",
+      "envelopeLabel": "Apollo 12",
+      "envelopeOnly": false,
+      "notes": "Sheetlet of four with labels.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1969-apollo12.jpg",
+          "kind": "photo",
+          "caption": "Sheetlet of four with labels",
+          "alt": "Romania 1969 Apollo 12, sheetlet of four with labels"
+        }
+      ]
+    },
+    {
+      "slug": "apollo-9-and-apollo-10",
+      "year": 1969,
+      "nameEn": "Apollo 9 and Apollo 10",
+      "nameRo": "Apollo 9 și Apollo 10",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "space",
+      "quantityNote": "",
+      "envelopeLabel": "Apollo 9 si Apollo 10",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1969-apollo9.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1969 Apollo 9 and Apollo 10, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "art-reproductions-nudes",
+      "year": 1969,
+      "nameEn": "Art reproductions: nudes",
+      "nameRo": "Reproduceri de artă 1969",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "Reproduceri de arta 1969",
+      "envelopeOnly": false,
+      "notes": "Full sheets with the margin text 'Reproduceri de artă 1969', including The Three Graces.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1969-nudes-brown.jpg",
+          "kind": "photo",
+          "caption": "Full sheet, nude in brown tones",
+          "alt": "Romania 1969 Art reproductions: nudes, full sheet, nude in brown tones"
+        },
+        {
+          "src": "img/1969-three-graces.jpg",
+          "kind": "photo",
+          "caption": "Full sheet, The Three Graces",
+          "alt": "Romania 1969 Art reproductions: nudes, full sheet, The Three Graces"
+        },
+        {
+          "src": "img/1969-nudes-sheet.jpg",
+          "kind": "photo",
+          "caption": "Full sheet, reclining nude",
+          "alt": "Romania 1969 Art reproductions: nudes, full sheet, reclining nude"
+        }
+      ]
+    },
+    {
+      "slug": "european-boxing-championships",
+      "year": 1969,
+      "nameEn": "European Boxing Championships",
+      "nameRo": "Campionatele europene de box",
+      "formats": [],
+      "formatNote": "Large envelope",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Campionatele europene de box",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1969-boxing.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1969 European Boxing Championships, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "national-costumes-ii",
+      "year": 1969,
+      "nameEn": "National costumes II",
+      "nameRo": "Costume naționale II",
+      "listNo1971": "859",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets of 50",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Costume nationale - II (margin '1969')",
+      "envelopeOnly": false,
+      "notes": "Full sheets of 50, margin dated 1969.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1969-costumes.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1969 National costumes II, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "stamp-day",
+      "year": 1969,
+      "nameEn": "Stamp Day",
+      "nameRo": "Ziua mărcii poștale românești",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheet 55b",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Ziua marcii postale romanesti",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1969-stamp-day.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1969 Stamp Day, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "alexandru-ioan-cuza-150-years",
+      "year": 1970,
+      "nameEn": "Alexandru Ioan Cuza, 150 years since his birth",
+      "nameRo": "150 de ani de la nașterea lui Al. I. Cuza",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheet",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "150 ani de la nasterea lui Al. I. Cuza",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1970-cuza.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1970 Alexandru Ioan Cuza, 150 years since his birth, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "art-reproductions-ii",
+      "year": 1970,
+      "nameEn": "Art reproductions II",
+      "nameRo": "Reproduceri de artă II",
+      "listNo1971": "920",
+      "formats": [],
+      "formatNote": "Envelope only",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "Reproduceri de arta II - colita",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1970-art2.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1970 Art reproductions II, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "flood-relief-joan-miro",
+      "year": 1970,
+      "nameEn": "Flood relief II, Joan Miró",
+      "nameRo": "Inundația II - Joan Miró",
+      "listNo1971": "915/916",
+      "formats": [
+        "block",
+        "souvenir-sheet"
+      ],
+      "formatNote": "Block + souvenir sheet 3L",
+      "perforation": "perf",
+      "perforationNote": "Souvenir sheet imperforate",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "Inundatia - II (J. Miro)",
+      "envelopeOnly": false,
+      "notes": "Block and 3 lei souvenir sheet reproducing a work by Joan Miró.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1970-miro.jpg",
+          "kind": "photo",
+          "caption": "Block with the Miró signature label",
+          "alt": "Romania 1970 Flood relief II, Joan Miró, block with the Miró signature label"
+        }
+      ]
+    },
+    {
+      "slug": "football-world-cup-mexico-70",
+      "year": 1970,
+      "nameEn": "Football World Cup, Mexico 70",
+      "nameRo": "Campionatul mondial de fotbal, Mexic",
+      "listNo1971": "897",
+      "formats": [
+        "sheet",
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheets (sheetlets of 4)",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "sport",
+      "quantityNote": "",
+      "envelopeLabel": "Campionatul mondial de fotbal Mexic - colita",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1970-mexico-souvenir-sheet.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1970 Football World Cup, Mexico 70, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "stamp-day",
+      "year": 1970,
+      "nameEn": "Stamp Day",
+      "nameRo": "Ziua mărcii poștale românești 1970",
+      "formats": [],
+      "formatNote": "Large envelope",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Ziua marcii postale romanesti 1970",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1970-stamp-day-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1970 Stamp Day, original envelope with the collector's label"
+        }
+      ]
+    },
+    {
+      "slug": "voronet-frescoes",
+      "year": 1970,
+      "nameEn": "Voroneț frescoes",
+      "nameRo": "Emisiunea Fresce",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "Emisiunea Fresce",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1970-fresce.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1970 Voroneț frescoes, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "art-reproductions-nudes",
+      "year": 1971,
+      "nameEn": "Art reproductions I: nudes",
+      "nameRo": "Reproduceri de artă I - Nuduri",
+      "listNo1971": "936",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 5L",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "Reproduceri de arta I - Nuduri - colita",
+      "envelopeOnly": false,
+      "notes": "5 lei souvenir sheet.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1971-nude-5L.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1971 Art reproductions I: nudes, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "ship-paintings",
+      "year": 1971,
+      "nameEn": "Art reproductions II: ship paintings",
+      "nameRo": "Reproduceri de artă II",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "Reproduceri de arta II - colita",
+      "envelopeOnly": false,
+      "notes": "Issued late in 1971, after the price list was printed. Margin text 'Reproduceri de artă II 1971'.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1971-ships.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1971 Art reproductions II: ship paintings, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "balkanfila-iii-bucharest",
+      "year": 1971,
+      "nameEn": "Balkanfila III, Bucharest",
+      "nameRo": "Balkanfila III",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 5L",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Balkanfila III - colita",
+      "envelopeOnly": false,
+      "notes": "Souvenir sheet for the international philatelic exhibition in Bucharest.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1971-balkanfila.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1971 Balkanfila III, Bucharest, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "cultural-anniversaries",
+      "year": 1971,
+      "nameEn": "Cultural anniversaries",
+      "nameRo": "Aniversări culturale",
+      "formats": [],
+      "formatNote": "Envelope only",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Aniversari culturale",
+      "envelopeOnly": true,
+      "notes": "",
+      "yearInferred": false,
+      "images": []
+    },
+    {
+      "slug": "flowers-from-botanical-gardens",
+      "year": 1971,
+      "nameEn": "Flowers from botanical gardens",
+      "nameRo": "Flori din grădini botanice",
+      "listNo1971": "934 (probable)",
+      "formats": [
+        "block"
+      ],
+      "formatNote": "Blocks of 4",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Flori din gradini botanice",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/c/1971-flowers.jpg",
+          "kind": "photo",
+          "caption": "Block of four",
+          "alt": "Romania 1971 Flowers from botanical gardens, block of four"
+        }
+      ]
+    },
+    {
+      "slug": "inter-european-cooperation",
+      "year": 1971,
+      "nameEn": "Inter-European cultural and economic cooperation",
+      "nameRo": "Colaborarea cultural-economică intereuropeană",
+      "listNo1971": "929",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Sheetlets of 10",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Colaborarea cultural-economica intereuropeana",
+      "envelopeOnly": false,
+      "notes": "Sheetlets of ten.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1971-intereuropeana.jpg",
+          "kind": "photo",
+          "caption": "Sheetlets of ten",
+          "alt": "Romania 1971 Inter-European cultural and economic cooperation, sheetlets of ten"
+        }
+      ]
+    },
+    {
+      "slug": "sapporo-1972-winter-olympics",
+      "year": 1971,
+      "nameEn": "Sapporo 1972 Winter Olympics",
+      "nameRo": "Jocurile Olimpice de iarnă, Sapporo",
+      "formats": [
+        "sheet",
+        "block",
+        "souvenir-sheet"
+      ],
+      "formatNote": "Full sheets, block, souvenir sheet 5L",
+      "perforation": "perf",
+      "perforationNote": "Souvenir sheet imperforate, sets perforated",
+      "theme": "olympics",
+      "quantityNote": "",
+      "envelopeLabel": "Sapporo - colita",
+      "envelopeOnly": false,
+      "notes": "Issued in 1971 for the 1972 Games.",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "img/c/1971-sapporo.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1971 Sapporo 1972 Winter Olympics, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "soyuz-11-cosmonauts-memorial",
+      "year": 1971,
+      "nameEn": "Soyuz 11 cosmonauts memorial",
+      "nameRo": "Soiuz 11",
+      "listNo1971": "937",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 6L (numbered)",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "space",
+      "quantityNote": "",
+      "envelopeLabel": "Soiuz 11 - colita",
+      "envelopeOnly": false,
+      "notes": "Numbered 6 lei souvenir sheet, perforated version.",
+      "michel": "Bl. 85",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1971-soyuz.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1971 Soyuz 11 cosmonauts memorial, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "apollo-16",
+      "year": 1972,
+      "nameEn": "Apollo 16",
+      "nameRo": "Apollo 16",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Sheetlets 3L with portrait labels",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "space",
+      "quantityNote": "Several",
+      "envelopeLabel": "Apollo 16",
+      "envelopeOnly": false,
+      "notes": "3 lei sheetlets with portrait labels.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1972-apollo16.jpg",
+          "kind": "photo",
+          "caption": "Sheetlet with portrait labels",
+          "alt": "Romania 1972 Apollo 16, sheetlet with portrait labels"
+        }
+      ]
+    },
+    {
+      "slug": "aviation-anniversaries",
+      "year": 1972,
+      "nameEn": "Aviation anniversaries",
+      "nameRo": "Aniversări - Aviație 1972",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Aniversari - Aviatie 1972",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1972-aviation.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1972 Aviation anniversaries, full sheet"
+        },
+        {
+          "src": "issues/1972-aviation-anniversaries-sheet-b.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, second design",
+          "alt": "Romania 1972 Aviation anniversaries, full sheet, second design"
+        }
+      ]
+    },
+    {
+      "slug": "belgica-72",
+      "year": 1972,
+      "nameEn": "Belgica 72, Brueghel's 'Summer'",
+      "nameRo": "Belgica 72",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheets 6L",
+      "perforation": null,
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "6 souvenir sheets photographed",
+      "envelopeLabel": "Belgica 72",
+      "envelopeOnly": false,
+      "notes": "6 lei souvenir sheets reproducing Pieter Brueghel's 'Summer'.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1972-belgica.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1972 Belgica 72, Brueghel's 'Summer', souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "bridges",
+      "year": 1972,
+      "nameEn": "Bridges",
+      "nameRo": "Poduri",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "",
+      "envelopeLabel": "Poduri 1972",
+      "envelopeOnly": false,
+      "notes": "Values include the Giurgiu - Ruse bridge.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1972-bridges.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1972 Bridges, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "end-of-the-apollo-programme",
+      "year": 1972,
+      "nameEn": "End of the Apollo programme",
+      "nameRo": "Încheierea programului Apollo",
+      "formats": [
+        "sheet",
+        "souvenir-sheet"
+      ],
+      "formatNote": "Full sheets + souvenir sheet 6L (numbered)",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "space",
+      "quantityNote": "21 souvenir sheets (envelope label)",
+      "envelopeLabel": "Incheierea programului Apollo; Apollo 17 - colite",
+      "envelopeOnly": false,
+      "notes": "Issued 27 December 1972: full sheets and the numbered 6 lei souvenir sheet. Listed as no. 815 on the 1984 Rompresfilatelia list.",
+      "michel": "Bl. 102",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1972-apollo.jpg",
+          "kind": "photo",
+          "caption": "Full sheets",
+          "alt": "Romania 1972 End of the Apollo programme, full sheets"
+        },
+        {
+          "src": "issues/1972-end-of-the-apollo-programme-sheet-35b-apollo-astronauts.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, 35 bani, Apollo astronauts",
+          "alt": "Romania 1972 End of the Apollo programme, full sheet, 35 bani, Apollo astronauts"
+        },
+        {
+          "src": "issues/1972-end-of-the-apollo-programme-sheet-apollo-11-12.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, Apollo 11 and 12",
+          "alt": "Romania 1972 End of the Apollo programme, full sheet, Apollo 11 and 12"
+        },
+        {
+          "src": "issues/1972-end-of-the-apollo-programme-sheet-apollo-15-16.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, Apollo 15 and 16",
+          "alt": "Romania 1972 End of the Apollo programme, full sheet, Apollo 15 and 16"
+        }
+      ]
+    },
+    {
+      "slug": "fauna-young-animals",
+      "year": 1972,
+      "nameEn": "Fauna: young animals",
+      "nameRo": "Fauna",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Fauna 1972",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1972-fauna.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1972 Fauna: young animals, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "munich-olympics",
+      "year": 1972,
+      "nameEn": "Munich Olympics",
+      "nameRo": "Preolimpiada München",
+      "formats": [
+        "sheet",
+        "souvenir-sheet"
+      ],
+      "formatNote": "Full sheets + souvenir sheet 6L (numbered, stack) + loose stamps",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "olympics",
+      "quantityNote": "Stack",
+      "envelopeLabel": "Preolimpiada Munchen - colita",
+      "envelopeOnly": false,
+      "notes": "Full sheets, loose stamps and a stack of numbered 6 lei souvenir sheets.",
+      "yearInferred": true,
+      "images": [
+        {
+          "src": "issues/1972-munich-souvenir-sheets.jpg",
+          "kind": "photo",
+          "caption": "Numbered 6 lei souvenir sheets",
+          "alt": "Romania 1972 Munich Olympics, numbered 6 lei souvenir sheets"
+        },
+        {
+          "src": "img/c/1972-pre-olympics.jpg",
+          "kind": "photo",
+          "caption": "Full sheet, 20 bani rowing",
+          "alt": "Romania 1972 Munich Olympics, full sheet, 20 bani rowing"
+        },
+        {
+          "src": "issues/1972-munich-olympics-loose-stamps.jpg",
+          "kind": "scan",
+          "caption": "Loose stamps from the set",
+          "alt": "Romania 1972 Munich Olympics, loose stamps from the set"
+        },
+        {
+          "src": "issues/1972-munich-olympics-sheet-olympic-flame-55b.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, 55 bani, Olympic flame",
+          "alt": "Romania 1972 Munich Olympics, full sheet, 55 bani, Olympic flame"
+        }
+      ]
+    },
+    {
+      "slug": "painter-anniversaries",
+      "year": 1972,
+      "nameEn": "Painter anniversaries",
+      "nameRo": "Aniversări 1972: Pictori",
+      "formats": [
+        "sheet",
+        "block"
+      ],
+      "formatNote": "Full sheets, blocks of 5",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "",
+      "envelopeLabel": "Aniversari 1972: Pictori",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1972-painters.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1972 Painter anniversaries, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "railways-50-years",
+      "year": 1972,
+      "nameEn": "Railways, 50 years",
+      "nameRo": "50 de ani Căi Ferate",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheet 55b",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "50 ani Cai Ferate 1922-1972",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1972-railways.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1972 Railways, 50 years, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "rare-flowers",
+      "year": 1972,
+      "nameEn": "Rare flowers: nature monuments",
+      "nameRo": "Flori rare - monumente ale naturii",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheets",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "flora-fauna",
+      "quantityNote": "",
+      "envelopeLabel": "Flori rare - monumente ale naturii",
+      "envelopeOnly": false,
+      "notes": "Values include orchid, narcissus, edelweiss and roses.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1972-flori-rare.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1972 Rare flowers: nature monuments, full sheet"
+        },
+        {
+          "src": "issues/1972-rare-flowers-sheet-1-35l.jpg",
+          "kind": "scan",
+          "caption": "Full sheet, 1.35 lei",
+          "alt": "Romania 1972 Rare flowers: nature monuments, full sheet, 1.35 lei"
+        }
+      ]
+    },
+    {
+      "slug": "satu-mare-1000-years",
+      "year": 1972,
+      "nameEn": "Satu Mare, 1000 years",
+      "nameRo": "Satu Mare 1000 de ani",
+      "formats": [
+        "sheet"
+      ],
+      "formatNote": "Full sheet 55b",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Satu Mare 1000 ani",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1972-satu-mare.jpg",
+          "kind": "photo",
+          "caption": "Full sheet",
+          "alt": "Romania 1972 Satu Mare, 1000 years, full sheet"
+        }
+      ]
+    },
+    {
+      "slug": "venice",
+      "year": 1972,
+      "nameEn": "Venice",
+      "nameRo": "Veneția",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheets 6L",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "Several",
+      "envelopeLabel": "Venetia - colite",
+      "envelopeOnly": false,
+      "notes": "6 lei souvenir sheets, issued 15 October 1972.",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/1972-venetia.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1972 Venice, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "dimitrie-cantemir-300-years",
+      "year": 1973,
+      "nameEn": "Dimitrie Cantemir, 300 years",
+      "nameRo": "Dimitrie Cantemir 1673-1973",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 6L",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "anniversaries",
+      "quantityNote": "",
+      "envelopeLabel": "Dimitrie Cantemir 1673-1973",
+      "envelopeOnly": false,
+      "notes": "",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1973-cantemir.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1973 Dimitrie Cantemir, 300 years, souvenir sheet"
+        }
+      ]
+    },
+    {
+      "slug": "ibra-73-munich",
+      "year": 1973,
+      "nameEn": "IBRA 73 Munich philatelic exhibition",
+      "nameRo": "IBRA-73 München",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 12L",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "other",
+      "quantityNote": "Factory packing slip for 1,000 sheets (not yet counted)",
+      "envelopeLabel": "IBRA-73 Munchen - colita",
+      "envelopeOnly": false,
+      "notes": "12 lei souvenir sheet. Kept with a stamp-factory packing slip dated 10.08.1973.",
+      "michel": "3122",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "img/c/1973-ibra.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1973 IBRA 73 Munich philatelic exhibition, souvenir sheet"
+        },
+        {
+          "src": "img/1973-ibra-factory-slip.jpg",
+          "kind": "photo",
+          "caption": "Stamp-factory packing slip kept with the sheets",
+          "alt": "Romania 1973 IBRA 73 Munich philatelic exhibition, stamp-factory packing slip kept with the sheets"
+        }
+      ]
+    },
+    {
+      "slug": "pietroasa-gold-treasure",
+      "year": 1973,
+      "nameEn": "Pietroasa gold treasure",
+      "nameRo": "Tezaurul de la Pietroasa",
+      "formats": [
+        "souvenir-sheet"
+      ],
+      "formatNote": "Souvenir sheet 12L (numbered, stack)",
+      "perforation": "perf",
+      "perforationNote": "",
+      "theme": "art",
+      "quantityNote": "Stack",
+      "envelopeLabel": "Tezaurul de la Pietroasa",
+      "envelopeOnly": false,
+      "notes": "Numbered 12 lei souvenir sheets, held as a stack.",
+      "michel": "3129",
+      "yearInferred": false,
+      "images": [
+        {
+          "src": "issues/1973-pietroasa-souvenir-sheets.jpg",
+          "kind": "photo",
+          "caption": "Souvenir sheet",
+          "alt": "Romania 1973 Pietroasa gold treasure, souvenir sheet"
+        }
+      ]
+    }
+  ]
+}

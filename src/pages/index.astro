@@ -5,7 +5,7 @@ import { useStrings } from '../i18n';
 import { mailto, SITE_URL, EMAIL } from '../config/site';
 import { facts, years, highlights } from '../data/home';
 import hero from '../assets/img/hero-stack-box.jpg';
-import grenobleLabel from '../assets/img/1968-grenoble-label.jpg';
+import grenobleLabel from '../assets/issues/1968-grenoble-envelope.jpg';
 import envelopeBox from '../assets/img/hero-envelope-box.jpg';
 
 const t = useStrings();
@@ -135,7 +135,7 @@ const jsonLd = [
     <ul class="highlights">
       {highlights.map((h) => (
         <li>
-          <a href="/highlights/">
+          <a href={h.href}>
             <div class="panel">
               <Picture
                 src={h.img}

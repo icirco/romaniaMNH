@@ -9,13 +9,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "data": "node scripts/build-issues.mjs",
+    "images": "node scripts/process-images.mjs",
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "astro": "^7.4.13"
   },
   "devDependencies": {
-    "exceljs": "^4.4.0"
+    "@astrojs/check": "^0.9.12",
+    "exceljs": "^4.4.0",
+    "typescript": "^6.0.3"
   }
 }

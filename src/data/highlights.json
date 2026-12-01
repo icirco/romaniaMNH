@@ -1,0 +1,15 @@
+{
+  "_readme": "Ordered highlights (design 2d). issue = '<year>/<slug>' from issues.json; also = further issues shown with it; home = shown on the home page (design 1a order is the order of home:true items); image = optional override of the issue's main image.",
+  "items": [
+    { "issue": "1965/european-shooting-championships", "title": "European Shooting Championships", "years": "1965", "format": "Perf + imperf blocks", "note": "Perforated and imperforate blocks of four, filed side by side by the collector in envelopes 773 and 774.", "home": 3 },
+    { "issue": "1969/art-reproductions-nudes", "also": ["1971/art-reproductions-nudes"], "title": "Art reproductions: the nudes", "titleRo": "Reproduceri de artă - Nuduri", "years": "1969 · 1971", "format": "Full sheets + souvenir sheet", "note": "Full sheets of the 1969 nudes series and the 1971 5 lei souvenir sheet (list no. 936).", "home": 1 },
+    { "issue": "1961/bucharest-botanical-garden-centenary", "title": "Bucharest Botanical Garden centenary", "years": "1961", "format": "Perf + imperf", "note": "A second perforated and imperforate pair, with the souvenir sheet (list nos. 682 to 684)." },
+    { "issue": "1965/iron-gates-hydro-electric-project", "title": "Iron Gates hydro-electric project", "titleRo": "Porțile de Fier, România - Iugoslavia", "years": "1965", "format": "Souvenir sheets", "note": "Joint Romania - Yugoslavia issue, held as stacks of souvenir sheets.", "home": 2 },
+    { "issue": "1968/grenoble-winter-olympics", "title": "Grenoble Winter Olympics", "years": "1968", "format": "Full sheets + souvenir sheets", "note": "The envelope label records 29 souvenir sheets of 5 lei.", "home": 4 },
+    { "issue": "1967/international-tourist-year", "title": "International Tourist Year", "years": "1967", "format": "Souvenir sheets", "note": "Imperforate by design; six sheets shown from a larger holding." },
+    { "issue": "1970/flood-relief-joan-miro", "title": "Inundația II, Joan Miró", "years": "1970", "format": "Block + souvenir sheet 3 lei", "note": "Block and 3 lei souvenir sheet, list nos. 915 and 916.", "home": 5 },
+    { "issue": "1972/end-of-the-apollo-programme", "title": "End of the Apollo programme", "years": "1972", "format": "Full sheets", "note": "Issue of 27 December 1972, Apollo 9 to 17 values in full sheets.", "home": 6 },
+    { "issue": "1967/constantin-brancusi", "title": "Constantin Brâncuși", "years": "1967", "format": "Full sheets", "note": "Ten years since the sculptor's death: Endless Column, The Kiss and others." },
+    { "issue": "1972/venice", "title": "Venice", "years": "1972", "format": "Souvenir sheets", "note": "6 lei souvenir sheets, issue of 15 October 1972." }
+  ]
+}
