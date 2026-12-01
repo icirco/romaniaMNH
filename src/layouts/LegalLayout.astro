@@ -1,0 +1,38 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, heading, description, noindex = false } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} cta={false} noindex={noindex}>
+  <div class="wrap">
+    <article class="legal">
+      <Breadcrumbs items={[{ label: heading }]} />
+      <h1>{heading}</h1>
+      <slot />
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal { max-width: 720px; padding: 48px 0 64px; display: flex; flex-direction: column; gap: 20px; }
+  h1 { font-size: 38px; }
+  .legal :global(h2) { font-size: 20px; font-weight: 500; letter-spacing: 0; margin-top: 8px; }
+  .legal :global(p) { font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  .legal :global(.facts) { margin: 0; border-top: 1px solid var(--ink); font-size: 16px; }
+  .legal :global(.row) { display: grid; grid-template-columns: 150px 1fr; border-bottom: 1px solid var(--rule); }
+  .legal :global(dt) { padding: 11px 12px 11px 0; font: 400 12px/1.5 var(--mono); color: var(--muted); }
+  .legal :global(dd) { margin: 0; padding: 11px 0; }
+  @media (max-width: 720px) {
+    .legal { padding: 24px 0 40px; }
+    h1 { font-size: 32px; }
+    .legal :global(.row) { grid-template-columns: 110px 1fr; }
+  }
+</style>

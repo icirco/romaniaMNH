@@ -1,0 +1,174 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { mailto, SITE_URL } from '../config/site';
+import { issues, stats } from '../lib/collection';
+import hero from '../assets/img/hero-stack-box.jpg';
+import cabinet from '../assets/img/hero-cabinet.jpg';
+import box from '../assets/img/hero-box.jpg';
+
+const count = (f: (i: (typeof issues)[number]) => boolean) => issues.filter(f).length;
+const shares = [
+  { label: 'Full sheets', n: count((i) => i.formats.includes('sheet')) },
+  { label: 'Blocks', n: count((i) => i.formats.includes('block')) },
+  { label: 'Souvenir sheets', n: count((i) => i.formats.includes('souvenir-sheet')) },
+  { label: 'Imperforate', n: count((i) => i.perforation === 'imperf' || i.perforation === 'perf+imperf') },
+];
+const max = Math.max(...shares.map((s) => s.n));
+
+const quantities: [string, string][] = [
+  ['Souvenir sheets', '6 to 15 copies per issue; the Grenoble 1968 envelope records 29'],
+  ['Imperforates', 'Most held in 6 to 15 copies'],
+  ['Complete sets', 'e.g. 1967 Republic: 25 sets, "verificat 4 august 1968"'],
+  ['Full sheets', '25 or 50 stamps with margins, plate numbers and colour bars'],
+];
+const url = `${SITE_URL}/about-the-collection/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: 'Size and condition of the Romania MNH collection',
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+  },
+];
+---
+
+<BaseLayout
+  title="Size and condition: formats, quantities, storage | Romania MNH"
+  description={`How much and how good: ${stats.issues} documented issues, formats and typical quantities, storage in labelled envelopes, and mint, never-hinged condition. A sample, not a census.`}
+  ogImage={hero}
+  jsonLd={jsonLd}
+  cta={false}
+>
+  <div class="wrap">
+    <section class="intro">
+      <div class="text">
+        <Breadcrumbs items={[{ label: 'Size & condition' }]} />
+        <h1>Size and condition</h1>
+        <p class="lede">The collection covers Romanian issues from 1960 to 1973, bought new as they were issued and filed by issue. Everything is mint and has stayed in its envelope since purchase.</p>
+      </div>
+      <Picture
+        class="hero"
+        src={hero}
+        alt="Stack of issue envelopes and folders"
+        formats={['avif', 'webp']}
+        widths={[400, 800, 1400]}
+        sizes="(max-width: 900px) 100vw, 580px"
+        quality={70}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </section>
+
+    <section class="two">
+      <div class="col">
+        <h2>Formats</h2>
+        <div class="bars">
+          {shares.map((s) => (
+            <div class="bar">
+              <span class="label">{s.label}</span>
+              <span class="track" aria-hidden="true"><span class="fill" style={`width:${Math.round((s.n / max) * 100)}%`} /></span>
+              <span class="n">{s.n}</span>
+            </div>
+          ))}
+        </div>
+        <span class="note">Number of issues held in each format, out of {stats.issues} documented. Many issues come in more than one.</span>
+      </div>
+      <div class="col">
+        <h2>Typical quantities</h2>
+        <dl class="facts">
+          {quantities.map(([k, v]) => (
+            <div class="row"><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="three">
+      <div><h3 class="eyebrow">Storage</h3><p>One labelled envelope per issue, glassine interleaves, kept flat in boxes inside a locked cabinet.</p></div>
+      <div><h3 class="eyebrow">Condition</h3><p>Mint, never hinged, as stated by the owner. Sheets appear intact and unfolded. No formal grading has been done.</p></div>
+      <div><h3 class="eyebrow">Years</h3><p>1960 to 1973, densest from 1965 to 1972. See the <a href="/collection/">issues by year</a>.</p></div>
+    </section>
+
+    <section class="photos" aria-label="Storage photos">
+      <figure>
+        <Picture src={cabinet} alt="The cabinet where the envelopes were kept, with stacked envelopes" formats={['avif', 'webp']} widths={[400, 800]} sizes="(max-width: 900px) 100vw, 580px" quality={68} />
+        <figcaption>The cabinet, with envelopes stacked inside.</figcaption>
+      </figure>
+      <figure>
+        <Picture src={box} alt="Storage box of issue envelopes and folders" formats={['avif', 'webp']} widths={[400, 800]} sizes="(max-width: 900px) 100vw, 580px" quality={68} />
+        <figcaption>A storage box of envelopes and folders.</figcaption>
+      </figure>
+    </section>
+
+    <div class="numbers">
+      <span class="eyebrow ink">About these numbers</span>
+      <p>This site shows a sample of the collection, not a census. Some envelopes are still unopened, most opened ones hold much more than was photographed, and most items exist in several copies.</p>
+    </div>
+
+    <div class="ask">
+      <span>Need exact counts for a valuation?</span>
+      <a class="btn btn--primary" href={mailto('Romania MNH - size and condition')}>Email the owner</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 48px; align-items: start; }
+  .text { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 48px; line-height: 1.05; }
+  .lede { font-size: 19px; line-height: 1.5; color: var(--ink-2); }
+  .intro :global(.hero) { width: 100%; height: 340px; object-fit: cover; object-position: 50% 40%; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 64px; }
+  .col { display: flex; flex-direction: column; gap: 16px; }
+  h2 { font-size: 26px; }
+  .bars { border-top: 1px solid var(--ink); }
+  .bar { display: grid; grid-template-columns: 150px 1fr 60px; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .label { font-size: 17px; }
+  .track { height: 8px; background: #e6e0d3; display: block; }
+  .fill { height: 8px; background: var(--ink); display: block; }
+  .n { font: 500 13px var(--mono); text-align: right; }
+  .note { font: 400 12px var(--mono); color: var(--muted); }
+  .facts { margin: 0; border-top: 1px solid var(--ink); font-size: 17px; }
+  .row { display: grid; grid-template-columns: 200px 1fr; border-bottom: 1px solid var(--rule); }
+  dt { padding: 13px 12px 13px 0; font: 400 12px/1.5 var(--mono); color: var(--muted); display: flex; align-items: center; }
+  dd { margin: 0; padding: 13px 0; }
+
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 64px; }
+  .three div { display: flex; flex-direction: column; gap: 8px; }
+  .three p { font-size: 17px; line-height: 1.5; }
+
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-top: 56px; }
+  figure { display: flex; flex-direction: column; gap: 8px; }
+  figure :global(img) { width: 100%; height: 320px; object-fit: cover; }
+  figcaption { font: 400 12px var(--mono); color: var(--muted); }
+
+  .numbers { margin-top: 64px; padding: 28px 32px; border: 1px solid var(--ink); display: flex; flex-direction: column; gap: 8px; }
+  .numbers p { font-size: 18px; line-height: 1.5; }
+  .ink { color: var(--ink); }
+
+  .ask { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 22px; }
+  .ask .btn { font-size: 13px; padding: 14px 20px; }
+
+  @media (max-width: 900px) {
+    .intro, .two, .three, .photos { grid-template-columns: 1fr; gap: 24px; }
+    .intro { padding-top: 24px; }
+    h1 { font-size: 32px; }
+    .lede { font-size: 17px; }
+    .intro :global(.hero) { height: 220px; }
+    .two, .three { padding-top: 40px; gap: 32px; }
+    .bar { grid-template-columns: 120px 1fr 40px; gap: 10px; }
+    .label { font-size: 15px; }
+    .row { grid-template-columns: 120px 1fr; }
+    figure :global(img) { height: 220px; }
+    .numbers { margin-top: 40px; padding: 20px; }
+    .numbers p { font-size: 16px; }
+    .ask { flex-direction: column; align-items: stretch; font-size: 19px; }
+    .ask .btn { padding: 15px; }
+  }
+</style>

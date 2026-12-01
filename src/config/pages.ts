@@ -35,6 +35,21 @@ export const sections: { path: string; title: string; description: string }[] = 
       'Searchable table of every documented issue. Downloads: /downloads/romania-mnh-inventory.csv, .xlsx and .pdf.',
   },
   {
+    path: '/provenance/',
+    title: 'Provenance',
+    description: "The collector's story and the documents that support it: the circled 1971 price list, a 1973 stamp-factory slip, a 1984 purchase list, covers and magazines.",
+  },
+  {
+    path: '/about-the-collection/',
+    title: 'Size and condition',
+    description: 'Formats held, typical quantities, storage and condition. Explains why the figures are a sample, not a census.',
+  },
+  {
+    path: '/contact/',
+    title: 'Contact',
+    description: 'How to reach the owner: email info@romaniamnh.com. No phone, no visits, no contact form.',
+  },
+  {
     path: '/collection/theme/space/',
     title: 'Theme pages',
     description: 'Space, Olympics, sport, art, flora and fauna, and anniversaries, at /collection/theme/<theme>/.',

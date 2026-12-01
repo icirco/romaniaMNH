@@ -3,6 +3,16 @@ export const EMAIL = 'info@romaniamnh.com';
 export const DEFAULT_SUBJECT = 'Romania MNH enquiry';
 
 /**
+ * Impressum (required for a site operated from Austria). First name and city at most,
+ * per the brief. Leave empty to show the placeholder.
+ */
+export const OWNER = {
+  name: '',
+  city: '',
+  country: 'Austria',
+};
+
+/**
  * Cookie-free analytics. Leave both empty to ship no script.
  * GoatCounter: set goatcounterCode to the site code (e.g. "romaniamnh").
  * Cloudflare Web Analytics: set cloudflareToken to the beacon token.

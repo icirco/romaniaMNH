@@ -41,6 +41,18 @@
     "downloadInventory": "Download the inventory (CSV · XLSX · PDF)",
     "downloadInventoryShort": "Download the inventory"
   },
+  "provenance": {
+    "story": [
+      "Between 1960 and 1973, a young engineer in Romania got bitten by the stamp collector's bug. With every paycheck he was buying new stamps as they were issued. Rarely single stamps, too: full sheets, blocks of four and souvenir sheets, often several copies of each, perforated and imperforate side by side. He organized obsessively - every issue went into its own envelope, labelled by hand with year, issue and catalogue number. He circled more than a hundred entries in the official 1971 price list - his priced collection.",
+      "With the birth of his first child, he stopped. Not gradually. Cold turkey. His family came first, and he felt a collection on this scale did not suit a good father and husband. He also suspected the authorities of the day would take a rather dim view of a man holding such a collection. Long story short, the envelopes went into boxes which went into a locked cabinet and stayed there. At home the stamps came up rarely, and only in passing: a phase from his youth, long over. Not worth mentioning.",
+      "He died recently, aged 84. Clearing the house, his family opened the cabinet and found that the little collection was anything but - envelope after envelope, thousands of stamps as fresh as the day they were issued."
+    ],
+    "sample": "This site shows a sample of the collection, not a census. An attempt to give a truthful overview of the collection. Some envelopes are still unopened and most opened ones hold much more than was photographed. Also, most items exist in several copies.",
+    "labelCaption": "Grenoble 1968: \"29 buc a 5 lei\", count and unit price in his hand.",
+    "labelAlt": "Envelope label, Grenoble 1968, 29 souvenir sheets at 5 lei",
+    "listCaption": "1971 Filatelia price list: circled entries are issues he held.",
+    "listAlt": "1971 Filatelia price list with circled entries"
+  },
   "home": {
     "eyebrow": "Mint · never hinged · 1960–1973",
     "h1": "Extensive Romanian MNH collection, 1960–1973",

@@ -1,0 +1,115 @@
+{
+  "_readme": "Provenance documents (designs 2g and 3d). One page each at /provenance/<slug>/. images: paths under src/assets; first = main. related: issue '<year>/<slug>'. card = short text on the provenance grid (onGrid true).",
+  "items": [
+    {
+      "slug": "1971-price-list",
+      "year": "1971",
+      "title": "Filatelia price list, 1971",
+      "short": "Filatelia price list",
+      "card": "68 pages, more than a hundred entries circled by the collector.",
+      "onGrid": true,
+      "body": "The official 'Lista de prețuri' of Întreprinderea Filatelia, the state philatelic company in Bucharest. The collector circled more than a hundred entries, the issues he held, and wrote the same item numbers on his envelopes.",
+      "facts": [
+        ["Issuer", "Întreprinderea Filatelia, Bucharest"],
+        ["Date", "1971"],
+        ["Contents", "68 pages; items 1 to 938, plus postage-due and official stamps I to XXIII"],
+        ["Marks", "More than a hundred entries circled by the collector"]
+      ],
+      "images": [
+        { "src": "img/1971-price-list-cover.jpg", "alt": "Cover of the 1971 Filatelia price list, Lista de prețuri", "caption": "Cover, 'Lista de prețuri', 1971" },
+        { "src": "img/1971-price-list-pages.jpg", "alt": "1971 Filatelia price list, pages with entries circled by the collector", "caption": "Pages with the collector's circled entries" },
+        { "src": "img/1971-price-list-spread.jpg", "alt": "1971 Filatelia price list, open spread", "caption": "Open spread" }
+      ]
+    },
+    {
+      "slug": "1973-factory-slip",
+      "year": "1973",
+      "title": "Stamp-factory packing slip, IBRA 73",
+      "short": "Stamp-factory slip",
+      "card": "Quality-control slip for 1,000 IBRA 73 souvenir sheets.",
+      "onGrid": false,
+      "body": "A quality-control slip from the state stamp printer for a bundle of 1,000 IBRA 73 München 12-lei souvenir sheets, dated 10 August 1973. It suggests the collector bought at least one factory-packed bundle.",
+      "facts": [
+        ["Issuer", "Fabrica de Timbre, Bucharest"],
+        ["Date", "10 August 1973"],
+        ["Contents", "IBRA 73 souvenir sheet, 12 lei, 1,000 pieces"]
+      ],
+      "images": [
+        { "src": "img/1973-ibra-factory-slip.jpg", "alt": "Fabrica de Timbre packing slip for IBRA 73 souvenir sheets, 1000 pieces, 10 August 1973", "caption": "Packing slip, Fabrica de Timbre, 10.08.1973" }
+      ],
+      "related": "1973/ibra-73-munich"
+    },
+    {
+      "slug": "1984-purchase-list",
+      "year": "1984",
+      "title": "Rompresfilatelia purchase list, 1984",
+      "short": "Rompresfilatelia purchase list",
+      "card": "Typed two-page 'Lista de achiziții', shown as a document.",
+      "onGrid": true,
+      "body": "A typed two-page 'Lista de achiziții' from Rompresfilatelia, valid from 1 July 1984. It is shown here as a document.",
+      "facts": [
+        ["Issuer", "Rompresfilatelia"],
+        ["Date", "Valid from 1 July 1984"],
+        ["Contents", "Two typed pages"]
+      ],
+      "images": [
+        { "src": "img/1984-purchase-list.jpg", "alt": "Rompresfilatelia purchase list, 1984, page 1", "caption": "Page 1" },
+        { "src": "img/1984-purchase-list-p2.jpg", "alt": "Rompresfilatelia purchase list, 1984, page 2", "caption": "Page 2" }
+      ],
+      "related": "1972/end-of-the-apollo-programme"
+    },
+    {
+      "slug": "1973-sibiu-philatelic-circle",
+      "year": "1973",
+      "title": "Sibiu philatelic circle, 50 years",
+      "short": "Sibiu philatelic circle, 50 years",
+      "card": "Commemorative cover, 1923 to 1973.",
+      "onGrid": true,
+      "body": "A commemorative cover for the fiftieth anniversary of the philatelic circle in Sibiu, 1923 to 1973.",
+      "facts": [
+        ["Type", "Commemorative cover"],
+        ["Date", "1973"],
+        ["Occasion", "Semicentenary of the Sibiu philatelic circle, 1923 to 1973"]
+      ],
+      "images": [
+        { "src": "img/1973-sibiu-cover.jpg", "alt": "Commemorative cover, semicentenary of the Sibiu philatelic circle, 1923 to 1973", "caption": "Semicentenarul Cercului Filatelic Sibiu, 1923-1973" }
+      ]
+    },
+    {
+      "slug": "1966-nationala-66",
+      "year": "1966",
+      "title": "Naționala 66 exhibition catalogue",
+      "short": "Naționala 66 catalogue",
+      "card": "Catalogue of the national philatelic exhibition, 1966.",
+      "onGrid": false,
+      "body": "The catalogue of 'Naționala 66', the national philatelic exhibition held from 15 to 27 November 1966.",
+      "facts": [
+        ["Type", "Exhibition catalogue"],
+        ["Date", "15 to 27 November 1966"],
+        ["Title", "Catalogul expoziției filatelice"]
+      ],
+      "images": [
+        { "src": "img/1966-nationala-66.jpg", "alt": "Cover of the Naționala 66 philatelic exhibition catalogue, 15 to 27 November 1966", "caption": "Catalogue cover" }
+      ]
+    },
+    {
+      "slug": "filatelia-magazine",
+      "year": "1971 to 1973",
+      "title": "Filatelia magazine, 1971 to 1973",
+      "short": "Filatelia magazine",
+      "card": "14 issues of the collectors' monthly.",
+      "onGrid": true,
+      "body": "Fourteen issues of Filatelia, the monthly 'revista filateliștilor din Republica Socialistă România', from October 1971 to December 1973.",
+      "facts": [
+        ["Type", "Monthly magazine"],
+        ["Issues held", "14, October 1971 to December 1973"],
+        ["Shown", "Covers of October 1971, August 1972 and March 1973"]
+      ],
+      "images": [
+        { "src": "img/filatelia-1973-03.jpg", "alt": "Filatelia magazine cover, March 1973, no. 3", "caption": "March 1973, no. 3" },
+        { "src": "img/filatelia-1972-08.jpg", "alt": "Filatelia magazine cover, August 1972, no. 8", "caption": "August 1972, no. 8" },
+        { "src": "img/filatelia-1971-10.jpg", "alt": "Filatelia magazine cover, October 1971, no. 10", "caption": "October 1971, no. 10" }
+      ]
+    }
+  ]
+}

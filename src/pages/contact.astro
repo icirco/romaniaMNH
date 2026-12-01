@@ -1,0 +1,153 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { EMAIL, mailto, SITE_URL } from '../config/site';
+import envelope from '../assets/img/hero-envelope-box.jpg';
+
+const ROLES = ['Collector', 'Auction house', 'Dealer', 'Other'];
+const initialSubject = 'Romania MNH enquiry - Collector';
+const url = `${SITE_URL}/contact/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: 'Contact the owner',
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    mainEntity: { '@type': 'Organization', name: 'Romania MNH', email: EMAIL, url: `${SITE_URL}/` },
+  },
+];
+---
+
+<BaseLayout
+  title="Contact the owner | Romania MNH"
+  description="Questions about an issue, condition or quantities? Email the owner of the Romania MNH collection at info@romaniamnh.com. Collectors, auction houses and dealers welcome."
+  ogImage={envelope}
+  jsonLd={jsonLd}
+  cta={false}
+>
+  <div class="wrap">
+    <section class="contact">
+      <div class="text">
+        <Breadcrumbs items={[{ label: 'Contact' }]} />
+        <h1>Contact the owner</h1>
+        <p class="lede">Questions about an issue, condition or quantities? Include the issue name or list number for the fastest reply.</p>
+        <a class="address" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <span class="note">Replies usually within a few days. No phone or visits; all contact by email.</span>
+        <Picture
+          class="photo"
+          src={envelope}
+          alt="Issue envelope labelled Costume Nationale II, 1969, no. 859"
+          formats={['avif', 'webp']}
+          widths={[400, 800]}
+          sizes="(max-width: 900px) 100vw, 540px"
+          quality={68}
+        />
+      </div>
+
+      <form class="compose" data-compose action={`mailto:${EMAIL}`} method="get" enctype="text/plain">
+        <span class="eyebrow">Compose your email</span>
+        <fieldset>
+          <legend>I am a</legend>
+          <div class="roles">
+            {ROLES.map((r, i) => (
+              <label class="role">
+                <input type="radio" name="role" value={r} checked={i === 0} />
+                <span>{r}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label class="field">
+          <span>Issue or list number (optional)</span>
+          <input type="text" name="issue" placeholder="e.g. 1965 Shooting, 773/774" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Message</span>
+          <textarea name="message" rows="6" placeholder="What would you like to know?"></textarea>
+        </label>
+        <div class="preview" aria-live="polite">
+          <span>To: {EMAIL}</span>
+          <span>Subject: <span data-subject>{initialSubject}</span></span>
+        </div>
+        <a class="btn btn--primary send" data-send href={mailto(initialSubject)}>Open in my email app</a>
+        <span class="note">Nothing is sent from this page. Your email app opens with the message filled in.</span>
+      </form>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { EMAIL } from '../config/site';
+  const form = document.querySelector<HTMLFormElement>('[data-compose]')!;
+  const subjectEl = form.querySelector<HTMLElement>('[data-subject]')!;
+  const send = form.querySelector<HTMLAnchorElement>('[data-send]')!;
+  const issue = form.querySelector<HTMLInputElement>('input[name=issue]')!;
+  const message = form.querySelector<HTMLTextAreaElement>('textarea[name=message]')!;
+
+  // Pages can link here with ?issue=... to prefill the issue field.
+  const pre = new URLSearchParams(location.search).get('issue');
+  if (pre) issue.value = pre;
+
+  const update = () => {
+    const role = form.querySelector<HTMLInputElement>('input[name=role]:checked')?.value ?? 'Collector';
+    const subject = `Romania MNH enquiry - ${role}${issue.value.trim() ? ` - ${issue.value.trim()}` : ''}`;
+    subjectEl.textContent = subject;
+    const body = message.value.trim();
+    send.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
+  };
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    update();
+    location.href = send.href;
+  });
+  update();
+</script>
+
+<style>
+  .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; padding-top: 64px; align-items: start; }
+  .text { display: flex; flex-direction: column; gap: 18px; }
+  h1 { font-size: 52px; line-height: 1.02; }
+  .lede { font-size: 19px; line-height: 1.5; color: var(--ink-2); }
+  .address { font-size: 30px; text-underline-offset: 6px; margin-top: 8px; overflow-wrap: anywhere; }
+  .note { font: 400 13px var(--mono); color: var(--muted); }
+  .text :global(.photo) { width: 100%; height: 260px; object-fit: cover; margin-top: 20px; }
+
+  .compose { background: var(--panel); border: 1px solid var(--rule-2); padding: 36px; display: flex; flex-direction: column; gap: 20px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  legend, .field > span { font: 400 13px var(--mono); color: var(--ink-2); padding: 0; margin-bottom: 8px; }
+  .roles { display: flex; flex-wrap: wrap; gap: 6px; font: 400 14px var(--mono); }
+  .role { position: relative; }
+  .role input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .role span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--chip); cursor: pointer; }
+  .role input:checked + span { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .role input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .field { display: flex; flex-direction: column; }
+  .field input, .field textarea {
+    padding: 13px 14px;
+    border: 1px solid var(--chip);
+    border-radius: 0;
+    background: var(--paper);
+    font: 400 17px var(--serif);
+    color: var(--ink);
+  }
+  .field textarea { resize: vertical; }
+  .field input:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .preview { display: flex; flex-direction: column; gap: 6px; padding: 14px; background: var(--paper); font: 400 12px var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+  .send { padding: 16px 22px; font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .contact { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+    h1 { font-size: 34px; line-height: 1.05; }
+    .lede { font-size: 16px; }
+    .address { font-size: 22px; margin-top: 0; }
+    .text :global(.photo) { display: none; }
+    .compose { padding: 20px; gap: 16px; margin-inline: calc(-1 * var(--pad)); border-left: 0; border-right: 0; }
+    .field input, .field textarea { font-size: 16px; }
+  }
+</style>

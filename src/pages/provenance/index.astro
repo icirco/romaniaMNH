@@ -1,0 +1,138 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { useStrings } from '../../i18n';
+import { SITE_URL } from '../../config/site';
+import { imageFor } from '../../lib/collection';
+import { documents, docUrl } from '../../lib/documents';
+import grenobleLabel from '../../assets/issues/1968-grenoble-envelope.jpg';
+import priceListPages from '../../assets/img/1971-price-list-pages.jpg';
+
+const t = useStrings();
+const p = t.provenance;
+const grid = documents.filter((d) => d.onGrid);
+const url = `${SITE_URL}/provenance/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: 'Provenance of the Romania MNH collection',
+    description: p.story[0],
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    hasPart: documents.map((d) => ({ '@type': 'CreativeWork', name: d.title, url: `${SITE_URL}${docUrl(d)}` })),
+  },
+];
+---
+
+<BaseLayout
+  title="Provenance: a collection locked away for fifty years | Romania MNH"
+  description="How a young Romanian collector bought new issues from 1960 to 1973, filed each in a labelled envelope, then locked the collection away. With the documents that support it."
+  ogImage={grenobleLabel}
+  ogImageAlt={p.labelAlt}
+  jsonLd={jsonLd}
+  ctaSubject="Romania MNH - provenance"
+  cta={{ heading: 'Questions about the provenance?', body: '', button: 'Email the owner', download: false, compact: true }}
+>
+  <div class="wrap">
+    <section class="story">
+      <div class="text">
+        <Breadcrumbs items={[{ label: 'Provenance' }]} />
+        <h1>Provenance</h1>
+        {p.story.map((para) => <p class="para">{para}</p>)}
+        <p class="sample">{p.sample}</p>
+      </div>
+      <div class="evidence">
+        <figure>
+          <Picture src={grenobleLabel} alt={p.labelAlt} formats={['avif', 'webp']} widths={[400, 800]} sizes="(max-width: 900px) 100vw, 520px" quality={70} />
+          <figcaption>{p.labelCaption}</figcaption>
+        </figure>
+        <figure>
+          <a href={docUrl(documents[0])}>
+            <Picture src={priceListPages} alt={p.listAlt} formats={['avif', 'webp']} widths={[400, 800]} sizes="(max-width: 900px) 100vw, 520px" quality={70} />
+          </a>
+          <figcaption>{p.listCaption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="docs" aria-labelledby="docs-h">
+      <h2 id="docs-h">Documents</h2>
+      <div class="grid">
+        {grid.map((d) => (
+          <a class="doc" href={docUrl(d)}>
+            <div class="panel">
+              <Picture src={imageFor(d.images[0].src)} alt={d.images[0].alt} formats={['avif', 'webp']} widths={[400, 800]} sizes="(max-width: 900px) 45vw, 290px" quality={68} />
+            </div>
+            <span class="year">{d.year}</span>
+            <span class="title">{d.short}</span>
+            <span class="desc">{d.card}</span>
+          </a>
+        ))}
+      </div>
+      <p class="more">
+        Also: {documents.filter((d) => !d.onGrid).map((d, i, a) => (
+          <>
+            <a href={docUrl(d)}>{d.title}</a>{i < a.length - 1 ? ' · ' : ''}
+          </>
+        ))}
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 64px;
+    padding-top: 48px;
+    align-items: start;
+  }
+  .text { display: flex; flex-direction: column; gap: 18px; }
+  h1 { font-size: 48px; }
+  .para { font-size: 20px; line-height: 1.55; }
+  .sample {
+    margin-top: 6px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--ink-3);
+  }
+  .evidence { display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
+  figure { display: flex; flex-direction: column; gap: 8px; }
+  figure :global(img) { width: 100%; height: 300px; object-fit: cover; }
+  figcaption { font: 400 12px var(--mono); color: var(--muted); }
+
+  .docs { padding-top: 80px; }
+  .docs h2 { font-size: 32px; padding-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .doc { text-decoration: none; display: flex; flex-direction: column; gap: 8px; }
+  .panel { height: 280px; background: var(--panel); border: 1px solid var(--rule-2); overflow: hidden; }
+  .panel :global(picture), .panel :global(img) { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .year { font: 400 12px var(--mono); color: var(--accent); }
+  .title { font-size: 20px; line-height: 1.2; }
+  .desc { font-size: 15px; line-height: 1.4; color: var(--ink-3); }
+  .more { margin-top: 28px; font: 400 13px var(--mono); color: var(--muted); }
+  .more a { color: var(--ink); text-underline-offset: 4px; }
+
+  @media (max-width: 900px) {
+    .story { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+    h1 { font-size: 34px; }
+    .para { font-size: 17px; }
+    .sample { font-size: 16px; }
+    .evidence { padding-top: 0; }
+    figure :global(img) { height: 220px; }
+    .docs { padding-top: 48px; }
+    .docs h2 { font-size: 26px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    .panel { height: 180px; }
+    .title { font-size: 17px; }
+    .desc { font-size: 14px; }
+  }
+</style>
