@@ -1,11 +1,26 @@
 /**
  * Published sections, used for /llms.txt. Add each section here when its
- * pages go live (steps 3–6), so machine-readable indexes never list a 404.
+ * pages go live (steps 4–6), so machine-readable indexes never list a 404.
  */
 export const sections: { path: string; title: string; description: string }[] = [
   {
     path: '/',
     title: 'Home',
     description: 'Overview of the collection: years covered, issues per year, highlights and provenance summary.',
+  },
+  {
+    path: '/collection/',
+    title: 'All issues',
+    description: 'Every documented issue, filterable by year, theme and format.',
+  },
+  {
+    path: '/collection/1965/',
+    title: 'Year pages (1960 to 1973)',
+    description: 'One page per year at /collection/<year>/ with the issues held and a short summary.',
+  },
+  {
+    path: '/collection/theme/space/',
+    title: 'Theme pages',
+    description: 'Space, Olympics, sport, art, flora and fauna, and anniversaries, at /collection/theme/<theme>/.',
   },
 ];

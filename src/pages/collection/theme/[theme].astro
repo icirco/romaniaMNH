@@ -1,0 +1,169 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import IssueCard from '../../../components/IssueCard.astro';
+import { mailto, SITE_URL } from '../../../config/site';
+import {
+  type Theme,
+  THEME_PAGES,
+  themeInfo,
+  themeUrl,
+  themeLabel,
+  imageFor,
+  mainImage,
+  issueUrl,
+} from '../../../lib/collection';
+
+export function getStaticPaths() {
+  return THEME_PAGES.map((t) => ({ params: { theme: t }, props: { theme: t } }));
+}
+interface Props {
+  theme: Theme;
+}
+const { theme } = Astro.props;
+const t = themeInfo(theme);
+const hero = mainImage(t.hero);
+const byYear = [...new Set(t.issues.map((i) => i.year))].map((y) => ({ y, items: t.issues.filter((i) => i.year === y) }));
+const range = t.from === t.to ? String(t.from) : `${t.from}–${t.to}`;
+const url = `${SITE_URL}${themeUrl(theme)}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: `${t.label} on Romanian stamps, ${range}`,
+    description: t.intro,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: t.issues.length,
+      itemListElement: t.issues.map((i, n) => ({
+        '@type': 'ListItem',
+        position: n + 1,
+        url: new URL(issueUrl(i), SITE_URL).href,
+        name: `${i.year} ${i.nameEn}`,
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout
+  title={`${t.label} on Romanian stamps, ${range}, mint never hinged | Romania MNH`}
+  description={`${t.intro} ${t.issues.length} issues, ${range}.`.slice(0, 160)}
+  ogImage={imageFor(hero.src)}
+  ogImageAlt={hero.alt}
+  jsonLd={jsonLd}
+  cta={false}
+>
+  <div class="wrap">
+    <section class="intro">
+      <div class="text">
+        <Breadcrumbs items={[{ label: 'Collection', href: '/collection/' }, { label: t.label }]} />
+        <h1>{t.label}, {range}</h1>
+        <p class="lede">{t.intro}</p>
+        <nav class="themes" aria-label="Themes">
+          {THEME_PAGES.map((id) => (
+            <a href={themeUrl(id)} aria-current={id === theme ? 'page' : undefined}>{themeLabel(id)}</a>
+          ))}
+        </nav>
+      </div>
+      <a class="hero" href={issueUrl(t.hero)}>
+        <Picture
+          src={imageFor(hero.src)}
+          alt={hero.alt}
+          formats={['avif', 'webp']}
+          widths={[400, 800, 1400]}
+          sizes="(max-width: 900px) 100vw, 580px"
+          quality={70}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </a>
+    </section>
+
+    <div class="years">
+      {byYear.map((g) => (
+        <section class="year" aria-label={`${t.label}, ${g.y}`}>
+          <a class="y" href={`/collection/${g.y}/`}>{g.y}</a>
+          <div class="items">
+            {g.items.map((i) => (
+              <IssueCard issue={i} height={150} meta="none" showRo={false} showBadges={false} showFormats titleSize={18} sizes="(max-width: 720px) 45vw, 240px" />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="ask">
+      <span>{t.ctaHeading}</span>
+      <a class="btn btn--primary" href={mailto(`Romania MNH - ${t.label.toLowerCase()} issues`)}>{t.ctaButton}</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    padding-top: 48px;
+    align-items: end;
+  }
+  .text { display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 56px; line-height: 1; }
+  .lede { font-size: 19px; line-height: 1.5; color: var(--ink-2); }
+  .themes { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; font: 400 13px var(--mono); }
+  .themes a { text-decoration: none; padding: 7px 11px; border: 1px solid var(--chip); }
+  .themes a[aria-current='page'] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+
+  .hero {
+    height: 320px;
+    background: var(--panel);
+    border: 1px solid var(--rule-2);
+    padding: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero :global(picture), .hero :global(img) { width: 100%; height: 100%; display: block; }
+  .hero :global(img) { object-fit: contain; }
+
+  .years { margin-top: 48px; border-top: 1px solid var(--ink); }
+  .year {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .y { text-decoration: none; font-size: 34px; letter-spacing: -.02em; }
+  .items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+
+  .ask {
+    margin-top: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    font-size: 22px;
+  }
+  .ask .btn { font-size: 13px; padding: 14px 20px; }
+
+  @media (max-width: 900px) {
+    .intro { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+    h1 { font-size: 34px; }
+    .lede { font-size: 17px; }
+    .themes { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); }
+    .themes a { flex: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .hero { height: 220px; }
+    .years { margin-top: 32px; }
+    .year { grid-template-columns: 1fr; gap: 12px; }
+    .y { font-size: 28px; }
+    .items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+    .ask { flex-direction: column; align-items: stretch; font-size: 20px; margin-top: 32px; }
+    .ask .btn { padding: 15px; }
+  }
+</style>

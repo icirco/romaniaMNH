@@ -3,6 +3,7 @@ import { useStrings } from '../i18n';
 import { EMAIL, SITE_URL, LAST_UPDATED } from '../config/site';
 import { sections } from '../config/pages';
 import { facts, years } from '../data/home';
+import { issues, issueUrl, formatsPhrase } from '../lib/collection';
 
 // Plain-text site summary for LLMs and AI assistants (https://llmstxt.org).
 export const GET: APIRoute = () => {
@@ -33,6 +34,19 @@ ${years.map((y) => `- ${y.y}: ${y.n} issues`).join('\n')}
 ## Pages
 
 ${sections.map((s) => `- [${s.title}](${SITE_URL}${s.path}): ${s.description}`).join('\n')}
+
+## Issues
+
+Each issue has its own page with photos, the 1971 price-list number where known, formats, perforation and the collector's envelope label.
+
+${issues
+  .map(
+    (i) =>
+      `- [${i.year} ${i.nameEn}](${SITE_URL}${issueUrl(i)}) (${i.nameRo}): ${formatsPhrase(i)}${
+        i.perforation === 'perf+imperf' ? ', perforated and imperforate' : ''
+      }${i.listNo1971 ? `; 1971 list no. ${i.listNo1971}` : ''}`,
+  )
+  .join('\n')}
 
 ## Contact
 

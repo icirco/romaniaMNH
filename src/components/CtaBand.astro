@@ -7,24 +7,39 @@ interface Props {
   subject?: string;
   heading?: string;
   body?: string;
+  /** Button text; defaults to "Email info@romaniamnh.com" (desktop) / "Email the owner" (mobile). */
+  button?: string;
+  /** Show the inventory download link. */
+  download?: boolean;
+  /** Compact single-row variant (collection page). */
+  compact?: boolean;
 }
 const t = useStrings();
-const { subject = DEFAULT_SUBJECT, heading = t.cta.heading, body = t.cta.body } = Astro.props;
+const {
+  subject = DEFAULT_SUBJECT,
+  heading = t.cta.heading,
+  body = t.cta.body,
+  button,
+  download = true,
+  compact = false,
+} = Astro.props;
 ---
 
 <section class="wrap cta-outer" aria-labelledby="cta-heading">
-  <div class="cta">
+  <div class:list={['cta', { compact }]}>
     <div class="text">
       <h2 id="cta-heading">{heading}</h2>
-      <p>{body}</p>
+      {body && <p>{body}</p>}
     </div>
     <div class="actions">
       <a class="btn btn--light big" href={mailto(subject)}>
-        <span class="desk">Email {EMAIL}</span><span class="mob">{t.cta.emailButton}</span>
+        {button ? button : <><span class="desk">Email {EMAIL}</span><span class="mob">{t.cta.emailButton}</span></>}
       </a>
-      <a class="dl" href="/inventory/">
-        <span class="desk">{t.cta.downloadInventory}</span><span class="mob">{t.cta.downloadInventoryShort}</span>
-      </a>
+      {download && (
+        <a class="dl" href="/inventory/">
+          <span class="desk">{t.cta.downloadInventory}</span><span class="mob">{t.cta.downloadInventoryShort}</span>
+        </a>
+      )}
     </div>
   </div>
 </section>
@@ -48,10 +63,17 @@ const { subject = DEFAULT_SUBJECT, heading = t.cta.heading, body = t.cta.body } 
   .dl { font: 400 13px var(--mono); color: var(--on-ink-muted); text-underline-offset: 4px; }
   .mob { display: none; }
 
+  .cta.compact { padding: 36px 40px; display: flex; justify-content: space-between; gap: 32px; }
+  .cta.compact .text { gap: 6px; }
+  .cta.compact h2 { font-size: 26px; }
+  .cta.compact p { font-size: 16px; }
+  .cta.compact .actions { flex: none; }
+  .cta.compact .big { padding: 15px 22px; font-size: 14px; white-space: nowrap; }
+
   @media (max-width: 720px) {
     .cta-outer { margin-top: 32px; padding-inline: 0; }
-    .cta { grid-template-columns: 1fr; padding: 32px 20px; gap: 14px; }
-    h2 { font-size: 28px; }
+    .cta, .cta.compact { display: grid; grid-template-columns: 1fr; padding: 32px 20px; gap: 14px; }
+    h2, .cta.compact h2 { font-size: 26px; }
     .text p { display: none; }
     .actions { align-items: stretch; text-align: center; }
     .big { font-size: 14px; padding: 15px 18px; }

@@ -1,0 +1,43 @@
+---
+import { SITE_URL } from '../config/site';
+
+interface Props {
+  /** Trail after Home; the last item is the current page (no href needed). */
+  items: { label: string; href?: string }[];
+  class?: string;
+}
+const { items, class: cls } = Astro.props;
+const trail = [{ label: 'Home', href: '/' }, ...items];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((t, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: t.label,
+    item: new URL(t.href ?? Astro.url.pathname, SITE_URL).href,
+  })),
+};
+---
+
+<nav aria-label="Breadcrumb" class:list={['crumbs', cls]}>
+  <ol>
+    {trail.map((t, i) =>
+      i < trail.length - 1 ? (
+        <li><a href={t.href}>{t.label}</a></li>
+      ) : (
+        <li aria-current="page">{t.label}</li>
+      ),
+    )}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+  .crumbs { font: 400 12px var(--mono); color: var(--muted); }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+  li + li::before { content: '/'; margin: 0 .5em; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; opacity: 1; }
+  @media (max-width: 720px) { .crumbs { font-size: 11px; } }
+</style>

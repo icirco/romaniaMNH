@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import IssueCard from '../../components/IssueCard.astro';
+import { SITE_URL } from '../../config/site';
+import { issues, YEARS, THEMES, THEME_PAGES, themeUrl, issueUrl, stats } from '../../lib/collection';
+
+const FORMATS = [
+  { id: 'sheet', label: 'Full sheets' },
+  { id: 'block', label: 'Blocks' },
+  { id: 'souvenir-sheet', label: 'Souvenir sheets' },
+  { id: 'imperf', label: 'Imperforate' },
+];
+const total = issues.length;
+const url = `${SITE_URL}/collection/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: 'All issues, 1960–1973',
+    description: `${total} Romanian stamp issues from 1960 to 1973, mint and never hinged, documented with photos.`,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: total,
+      itemListElement: issues.map((i, n) => ({
+        '@type': 'ListItem',
+        position: n + 1,
+        url: new URL(issueUrl(i), SITE_URL).href,
+        name: `${i.year} ${i.nameEn}`,
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout
+  title="All issues, 1960–1973 | Romania MNH"
+  description={`Browse ${total} mint, never-hinged Romanian stamp issues from 1960 to 1973 by year, theme and format: full sheets, blocks and souvenir sheets.`}
+  jsonLd={jsonLd}
+  ctaSubject="Romania MNH - issue enquiry"
+  cta={{
+    heading: 'Looking for a specific issue?',
+    body: 'Many more issues are held than shown here. Ask about anything from 1960 to 1973.',
+    button: 'Email the owner',
+    download: false,
+    compact: true,
+  }}
+>
+  <div class="wrap">
+    <section class="head">
+      <div class="text">
+        <Breadcrumbs items={[{ label: 'Collection' }]} />
+        <h1>All issues, 1960–1973</h1>
+        <p class="lede">{stats.issues} issues photographed so far. Filter by year, theme or format.</p>
+      </div>
+      <span class="count" data-count aria-live="polite">{total} of {total} issues</span>
+    </section>
+
+    <div class="filters" data-filters>
+      <span class="label" id="f-year">Year</span>
+      <div class="chips" role="group" aria-labelledby="f-year">
+        <a class="chip" href="/collection/" data-group="year" data-value="" aria-pressed="true">All</a>
+        {YEARS.map((y) => (
+          <a class="chip" href={`/collection/${y}/`} data-group="year" data-value={String(y)} aria-pressed="false">{y}</a>
+        ))}
+      </div>
+      <span class="label" id="f-theme">Theme</span>
+      <div class="chips" role="group" aria-labelledby="f-theme">
+        <a class="chip" href="/collection/" data-group="theme" data-value="" aria-pressed="true">All themes</a>
+        {THEMES.map((t) => (
+          <a
+            class="chip"
+            href={THEME_PAGES.includes(t.id) ? themeUrl(t.id) : `/collection/?theme=${t.id}`}
+            data-group="theme"
+            data-value={t.id}
+            aria-pressed="false"
+          >{t.label}</a>
+        ))}
+      </div>
+      <span class="label" id="f-format">Format</span>
+      <div class="chips" role="group" aria-labelledby="f-format">
+        {FORMATS.map((f) => (
+          <a class="chip" href={`/collection/?format=${f.id}`} data-group="format" data-value={f.id} aria-pressed="false">{f.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <section class="grid" data-grid aria-label="Issues">
+      {issues.map((i) => (
+        <IssueCard issue={i} />
+      ))}
+    </section>
+    <p class="empty" data-empty hidden>
+      No issues match these filters. Clear a filter, or <a href="mailto:info@romaniamnh.com?subject=Romania%20MNH%20-%20issue%20enquiry">email the owner</a>: many issues are held but not yet photographed.
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  type Group = 'year' | 'theme' | 'format';
+  const params = new URLSearchParams(location.search);
+  const state: Record<Group, string> = {
+    year: params.get('year') ?? '',
+    theme: params.get('theme') ?? '',
+    format: params.get('format') ?? '',
+  };
+  const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-grid] .card')];
+  const chips = [...document.querySelectorAll<HTMLAnchorElement>('[data-filters] .chip')];
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+
+  const matches = (c: HTMLElement) => {
+    const d = c.dataset;
+    if (state.year && d.year !== state.year) return false;
+    if (state.theme && d.theme !== state.theme) return false;
+    if (state.format) {
+      if (state.format === 'imperf') return d.perf === 'imperf' || d.perf === 'perf+imperf';
+      return (d.formats ?? '').split(' ').includes(state.format);
+    }
+    return true;
+  };
+
+  function render() {
+    let n = 0;
+    for (const c of cards) {
+      const ok = matches(c);
+      c.hidden = !ok;
+      if (ok) n++;
+    }
+    count.textContent = `${n} of ${cards.length} issues`;
+    empty.hidden = n > 0;
+    for (const ch of chips) {
+      const g = ch.dataset.group as Group;
+      ch.setAttribute('aria-pressed', String(state[g] === ch.dataset.value));
+    }
+    const q = new URLSearchParams();
+    (Object.keys(state) as Group[]).forEach((k) => state[k] && q.set(k, state[k]));
+    const qs = q.toString();
+    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+  }
+
+  for (const ch of chips) {
+    ch.setAttribute('role', 'button');
+    ch.addEventListener('click', (e) => {
+      e.preventDefault();
+      const g = ch.dataset.group as Group;
+      const v = ch.dataset.value ?? '';
+      // Clicking the active chip again clears the group.
+      state[g] = state[g] === v ? '' : v;
+      render();
+    });
+  }
+  render();
+</script>
+
+<style>
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    padding-top: 48px;
+    padding-bottom: 28px;
+  }
+  .text { display: flex; flex-direction: column; gap: 12px; }
+  h1 { font-size: 48px; }
+  .lede { font-size: 19px; color: var(--ink-3); max-width: 640px; }
+  .count { font: 500 13px var(--mono); color: var(--ink-2); white-space: nowrap; }
+
+  .filters {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0;
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 14px 20px;
+    align-items: center;
+    font: 400 13px var(--mono);
+  }
+  .label { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    padding: 6px 10px;
+    border: 1px solid var(--chip);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .chip[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px 24px;
+    padding-top: 32px;
+  }
+  .empty { margin-top: 32px; font-size: 18px; font-style: italic; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .head { flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 24px; padding-bottom: 16px; }
+    h1 { font-size: 32px; }
+    .lede { display: none; }
+    .count { font: 400 12px var(--mono); color: var(--muted); }
+    .filters {
+      display: block;
+      border-top: 0;
+      padding: 0;
+      margin-inline: calc(-1 * var(--pad));
+    }
+    .label { display: none; }
+    .chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 0 var(--pad) 12px;
+    }
+    .chips + .label + .chips { padding-top: 12px; border-top: 1px solid var(--rule); }
+    .chip { flex: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; padding-top: 16px; }
+  }
+</style>

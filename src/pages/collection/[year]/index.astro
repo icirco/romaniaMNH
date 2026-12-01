@@ -1,0 +1,199 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import IssueCard from '../../../components/IssueCard.astro';
+import { mailto, SITE_URL } from '../../../config/site';
+import {
+  YEARS,
+  issuesByYear,
+  yearInfo,
+  yearStats,
+  imageFor,
+  mainImage,
+  issueUrl,
+} from '../../../lib/collection';
+
+export function getStaticPaths() {
+  return YEARS.map((y) => ({ params: { year: String(y) }, props: { year: y } }));
+}
+interface Props {
+  year: number;
+}
+const { year } = Astro.props;
+const list = issuesByYear(year);
+const info = yearInfo(year);
+const st = yearStats(year);
+const prev = YEARS.includes(year - 1) ? year - 1 : null;
+const next = YEARS.includes(year + 1) ? year + 1 : null;
+const subject = `Romania MNH - ${year} issues`;
+const url = `${SITE_URL}/collection/${year}/`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: `Romanian stamps of ${year}, mint never hinged`,
+    description: info.intro,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: list.length,
+      itemListElement: list.map((i, n) => ({
+        '@type': 'ListItem',
+        position: n + 1,
+        url: new URL(issueUrl(i), SITE_URL).href,
+        name: i.nameEn,
+      })),
+    },
+  },
+];
+const featured = info.featured.map((i) => ({ issue: i, img: mainImage(i) }));
+const statLine = [
+  `${st.issues} issue${st.issues === 1 ? '' : 's'}`,
+  st.souvenir ? `${st.souvenir} with souvenir sheets` : '',
+  st.pairs ? `${st.pairs} perf + imperf pair${st.pairs === 1 ? '' : 's'}` : '',
+].filter(Boolean);
+---
+
+<BaseLayout
+  title={`Romanian stamps ${year}, mint never hinged | Romania MNH`}
+  description={`${year} Romanian issues in a mint, never-hinged collection: ${list
+    .slice(0, 4)
+    .map((i) => i.nameEn)
+    .join(', ')}${list.length > 4 ? ' and more' : ''}. Full sheets, blocks and souvenir sheets.`.slice(0, 160)}
+  ogImage={imageFor(featured[0].img.src)}
+  ogImageAlt={featured[0].img.alt}
+  jsonLd={jsonLd}
+  cta={false}
+>
+  <nav class="yearstrip" aria-label="Years">
+    <div class="wrap strip">
+      {YEARS.map((y) => (
+        <a href={`/collection/${y}/`} aria-current={y === year ? 'page' : undefined}>{y}</a>
+      ))}
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <section class="intro">
+      <div class="text">
+        <Breadcrumbs items={[{ label: 'Collection', href: '/collection/' }, { label: String(year) }]} />
+        <h1>{year}</h1>
+        <p class="lede">{info.intro}</p>
+        <p class="stats">{statLine.map((s) => <span>{s}</span>)}</p>
+      </div>
+      <div class="featured">
+        {featured.map((f) => (
+          <a class:list={['panel', { cover: f.issue.envelopeOnly }]} href={issueUrl(f.issue)}>
+            <Picture
+              src={imageFor(f.img.src)}
+              alt={f.img.alt}
+              formats={['avif', 'webp']}
+              widths={[400, 800]}
+              sizes="(max-width: 900px) 45vw, 330px"
+              quality={70}
+              loading="eager"
+            />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="grid" aria-label={`Issues of ${year}`}>
+      {list.map((i) => (
+        <IssueCard issue={i} height={190} meta="list" titleSize={19} />
+      ))}
+    </section>
+
+    <nav class="pager" aria-label="Previous and next year">
+      {prev ? (
+        <a href={`/collection/${prev}/`}><span class="k">← Previous year</span><span class="y">{prev}</span></a>
+      ) : <span />}
+      {next ? (
+        <a href={`/collection/${next}/`}><span class="k">Next year →</span><span class="y">{next}</span></a>
+      ) : <span />}
+      <div class="ask">
+        <span>Interested in {year}?</span>
+        <a class="btn btn--primary" href={mailto(subject)}>Email about {year} issues</a>
+      </div>
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .yearstrip { border-bottom: 1px solid var(--rule); }
+  .strip { display: flex; gap: 4px; overflow-x: auto; }
+  .strip a {
+    padding: 14px 10px 12px;
+    font: 500 13px var(--mono);
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    flex: none;
+  }
+  .strip a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--ink); }
+
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 56px;
+    padding-top: 48px;
+    align-items: start;
+  }
+  .text { display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: 96px; line-height: .9; letter-spacing: -.03em; }
+  .lede { font-size: 20px; line-height: 1.5; color: var(--ink-2); }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px 24px; font: 400 13px var(--mono); color: var(--ink-2); padding-top: 6px; }
+
+  .featured { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel {
+    height: 300px;
+    background: var(--panel);
+    border: 1px solid var(--rule-2);
+    padding: 12px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .panel :global(picture), .panel :global(img) { width: 100%; height: 100%; display: block; }
+  .panel :global(img) { object-fit: contain; }
+  .panel.cover { padding: 0; }
+  .panel.cover :global(img) { object-fit: cover; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+    padding-top: 56px;
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    margin-top: 64px;
+    border-top: 1px solid var(--ink);
+  }
+  .pager a { text-decoration: none; padding: 24px 0; display: flex; flex-direction: column; gap: 4px; }
+  .k { font: 400 12px var(--mono); color: var(--muted); }
+  .y { font-size: 30px; }
+  .ask { padding: 24px 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: 19px; }
+  .ask .btn { font-size: 13px; padding: 13px 20px; }
+
+  @media (max-width: 900px) {
+    .strip { padding-inline: var(--pad); }
+    .strip a { min-height: 44px; display: flex; align-items: center; }
+    .intro { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+    h1 { font-size: 64px; }
+    .lede { font-size: 17px; }
+    .stats { font-size: 12px; }
+    .panel { height: 200px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; padding-top: 32px; }
+    .pager { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+    .ask { grid-column: 1 / -1; border-top: 1px solid var(--rule); align-items: stretch; }
+    .ask .btn { padding: 15px; }
+    .y { font-size: 26px; }
+  }
+</style>

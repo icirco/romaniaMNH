@@ -21,9 +21,10 @@ interface Props {
   ogType?: 'website' | 'article';
   /** JSON-LD objects for this page. */
   jsonLd?: Record<string, unknown>[];
-  /** Mailto subject for the CTA band; set cta={false} to hide the band. */
+  /** Mailto subject for the CTA band. */
   ctaSubject?: string;
-  cta?: boolean;
+  /** false hides the band; an object overrides its heading, body, button, download, compact. */
+  cta?: boolean | Record<string, unknown>;
   noindex?: boolean;
 }
 
@@ -107,7 +108,7 @@ const ogUrl = new URL(og.src, Astro.site).href;
     <main id="main">
       <slot />
     </main>
-    {cta && <CtaBand subject={ctaSubject} />}
+    {cta && <CtaBand subject={ctaSubject} {...(typeof cta === 'object' ? cta : {})} />}
     <Footer />
   </body>
 </html>

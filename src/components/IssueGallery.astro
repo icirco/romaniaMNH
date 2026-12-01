@@ -1,0 +1,214 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { type IssueImage, imageFor } from '../lib/collection';
+
+interface Props {
+  images: IssueImage[];
+}
+const { images } = Astro.props;
+
+// Full-resolution JPEG for the zoom viewer, loaded only when opened.
+const slides = await Promise.all(
+  images.map(async (im) => {
+    const meta = imageFor(im.src);
+    const full = await getImage({ src: meta, width: meta.width, format: 'jpg', quality: 85 });
+    return { ...im, meta, full: full.src };
+  }),
+);
+---
+
+<div class="gallery" data-gallery>
+  <div class="slides" data-slides>
+    {slides.map((s, i) => (
+      <figure class:list={['slide', { active: i === 0 }]} data-slide={i}>
+        <button type="button" class="zoom" data-zoom={i} aria-label={`Zoom: ${s.caption}`}>
+          <Picture
+            src={s.meta}
+            alt={s.alt}
+            formats={['avif', 'webp']}
+            widths={[400, 800, 1400]}
+            sizes="(max-width: 900px) 80vw, 680px"
+            quality={72}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+          />
+          <span class="hint">Click to zoom · full resolution</span>
+        </button>
+        <figcaption>{s.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+  {slides.length > 1 && (
+    <span class="counter" data-counter aria-hidden="true">1 / {slides.length} · swipe · tap to zoom</span>
+  )}
+  {slides.length > 1 && (
+    <div class="thumbs" role="group" aria-label="Choose image">
+      {slides.map((s, i) => (
+        <button type="button" class:list={['thumb', { active: i === 0 }]} data-thumb={i} aria-label={s.caption} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <Picture src={s.meta} alt="" formats={['webp']} widths={[240]} sizes="110px" quality={60} />
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+
+<dialog class="lightbox" data-lightbox aria-label="Image viewer">
+  <div class="lb-bar">
+    <span class="lb-count" data-lb-count></span>
+    <button type="button" class="lb-btn" data-lb-close aria-label="Close">Close ×</button>
+  </div>
+  <div class="lb-stage" data-lb-stage>
+    <img data-lb-img alt="" />
+  </div>
+  <div class="lb-foot">
+    <button type="button" class="lb-btn" data-lb-prev aria-label="Previous image">← Prev</button>
+    <span class="lb-cap" data-lb-cap></span>
+    <button type="button" class="lb-btn" data-lb-next aria-label="Next image">Next →</button>
+  </div>
+  <script type="application/json" data-lb-data set:html={JSON.stringify(slides.map((s) => ({ src: s.full, alt: s.alt, caption: s.caption })))} />
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
+    const slides = [...g.querySelectorAll<HTMLElement>('[data-slide]')];
+    const thumbs = [...g.querySelectorAll<HTMLButtonElement>('[data-thumb]')];
+    const counter = g.querySelector<HTMLElement>('[data-counter]');
+    const track = g.querySelector<HTMLElement>('[data-slides]')!;
+    const dlg = g.nextElementSibling as HTMLDialogElement;
+    const data: { src: string; alt: string; caption: string }[] = JSON.parse(
+      dlg.querySelector('[data-lb-data]')!.textContent || '[]',
+    );
+    const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const stage = dlg.querySelector<HTMLElement>('[data-lb-stage]')!;
+    let current = 0;
+
+    const setCounter = (i: number) => {
+      if (counter) counter.textContent = `${i + 1} / ${slides.length} · swipe · tap to zoom`;
+    };
+    const show = (i: number) => {
+      slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      thumbs.forEach((t, k) => {
+        t.classList.toggle('active', k === i);
+        t.setAttribute('aria-pressed', String(k === i));
+      });
+      setCounter(i);
+    };
+    thumbs.forEach((t) => t.addEventListener('click', () => show(Number(t.dataset.thumb))));
+
+    // Mobile carousel: update the counter as slides scroll into view.
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && setCounter(Number((e.target as HTMLElement).dataset.slide))),
+        { root: track, threshold: 0.6 },
+      );
+      slides.forEach((s) => io.observe(s));
+    }
+
+    // Lightbox
+    const open = (i: number) => {
+      current = (i + data.length) % data.length;
+      const d = data[current];
+      stage.classList.remove('zoomed');
+      img.src = d.src;
+      img.alt = d.alt;
+      dlg.querySelector('[data-lb-cap]')!.textContent = d.caption;
+      dlg.querySelector('[data-lb-count]')!.textContent = data.length > 1 ? `${current + 1} / ${data.length}` : '';
+      if (!dlg.open) dlg.showModal();
+    };
+    g.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) =>
+      b.addEventListener('click', () => open(Number(b.dataset.zoom))),
+    );
+    dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => open(current - 1));
+    dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => open(current + 1));
+    if (data.length < 2) dlg.querySelectorAll<HTMLElement>('[data-lb-prev],[data-lb-next]').forEach((b) => (b.hidden = true));
+    img.addEventListener('click', () => stage.classList.toggle('zoomed'));
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') open(current + 1);
+      if (e.key === 'ArrowLeft') open(current - 1);
+    });
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  });
+</script>
+
+<style>
+  .gallery { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .slide { display: none; margin: 0; flex-direction: column; gap: 12px; }
+  .slide.active { display: flex; }
+  .zoom {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 640px;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--rule-2);
+    cursor: zoom-in;
+  }
+  .zoom :global(picture) { position: absolute; inset: 20px; display: block; }
+  .zoom :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .hint {
+    position: absolute; right: 12px; bottom: 12px;
+    font: 400 11px var(--mono);
+    background: var(--paper);
+    padding: 5px 8px;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+  }
+  figcaption { font: 400 12px var(--mono); color: var(--muted); }
+  .counter { display: none; font: 400 11px var(--mono); color: var(--muted); }
+
+  .thumbs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .thumb {
+    width: 110px; height: 110px; padding: 0;
+    background: var(--panel);
+    border: 2px solid var(--rule);
+    cursor: pointer; overflow: hidden;
+  }
+  .thumb.active { border-color: var(--ink); }
+  .thumb :global(picture), .thumb :global(img) { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  .lightbox {
+    width: 100vw; height: 100vh; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0;
+    background: var(--ink); color: var(--on-ink);
+  }
+  .lightbox[open] { display: flex; flex-direction: column; }
+  .lightbox::backdrop { background: rgba(31, 28, 23, .9); }
+  .lb-bar, .lb-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px 20px;
+    font: 400 13px var(--mono);
+  }
+  .lb-cap { text-align: center; color: var(--on-ink-muted); }
+  .lb-btn {
+    min-height: 44px; padding: 0 14px;
+    background: none; color: var(--on-ink);
+    border: 1px solid #5a554c; border-radius: var(--radius);
+    font: 500 13px var(--mono); cursor: pointer;
+  }
+  .lb-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; }
+  .lb-stage.zoomed { overflow: auto; display: block; }
+  .lb-stage.zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
+
+  @media (max-width: 900px) {
+    .slides {
+      display: flex; gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(-1 * var(--pad));
+      padding-inline: var(--pad);
+      scroll-padding-inline: var(--pad);
+    }
+    .slide, .slide.active { display: flex; flex: none; width: min(300px, 80vw); scroll-snap-align: start; }
+    .slides:has(.slide:only-child) .slide { width: 100%; }
+    .zoom { height: 400px; padding: 10px; }
+    .zoom :global(picture) { inset: 10px; }
+    .hint, .thumbs { display: none; }
+    .counter { display: block; }
+    .lb-foot { flex-wrap: wrap; }
+    .lb-cap { order: -1; width: 100%; }
+  }
+</style>

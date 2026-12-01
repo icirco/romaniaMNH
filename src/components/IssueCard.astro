@@ -1,0 +1,117 @@
+---
+import { Picture } from 'astro:assets';
+import {
+  type Issue,
+  imageFor,
+  mainImage,
+  issueUrl,
+  badges,
+  metaLine,
+  themeLabel,
+  FORMAT_LABEL,
+} from '../lib/collection';
+
+interface Props {
+  issue: Issue;
+  /** Panel height in px (desktop). */
+  height?: number;
+  /** Meta line: "year" = "1965 · List no. 773", "list" = "List no. 773", "theme" = "1965 · Sport". */
+  meta?: 'year' | 'list' | 'theme' | 'none';
+  showRo?: boolean;
+  showBadges?: boolean;
+  /** Small mono format line under the title (theme pages). */
+  showFormats?: boolean;
+  titleSize?: number;
+  sizes?: string;
+}
+const {
+  issue,
+  height = 210,
+  meta = 'year',
+  showRo = true,
+  showBadges = true,
+  showFormats = false,
+  titleSize = 20,
+  sizes = '(max-width: 720px) 45vw, 280px',
+} = Astro.props;
+
+const img = mainImage(issue);
+const metaText =
+  meta === 'year'
+    ? metaLine(issue)
+    : meta === 'list'
+      ? issue.listNo1971
+        ? `List no. ${issue.listNo1971}`
+        : 'List no. tbc'
+      : meta === 'theme'
+        ? `${issue.year} · ${themeLabel(issue.theme)}`
+        : '';
+const cover = issue.envelopeOnly;
+---
+
+<a
+  class="card"
+  href={issueUrl(issue)}
+  data-year={issue.year}
+  data-theme={issue.theme}
+  data-formats={issue.formats.join(' ')}
+  data-perf={issue.perforation ?? ''}
+>
+  <div class:list={['panel', { cover }]} style={`--h:${height}px`}>
+    <Picture
+      src={imageFor(img.src)}
+      alt={img.alt}
+      formats={['avif', 'webp']}
+      widths={[400, 800]}
+      sizes={sizes}
+      quality={68}
+      loading="lazy"
+    />
+  </div>
+  {metaText && <span class="meta">{metaText}</span>}
+  <span class="title" style={`--ts:${titleSize}px`}>{issue.nameEn}</span>
+  {showRo && <span class="ro" lang="ro">{issue.nameRo}</span>}
+  {showFormats && (
+    <span class="fmt">{issue.formats.length ? issue.formats.map((f) => FORMAT_LABEL[f]).join(', ') : 'Envelope'}</span>
+  )}
+  {showBadges && (
+    <span class="badges">
+      {badges(issue).map((b) => (
+        <span class="badge">{b}</span>
+      ))}
+    </span>
+  )}
+</a>
+
+<style>
+  .card { text-decoration: none; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .card[hidden] { display: none; }
+  .panel {
+    height: var(--h);
+    background: var(--panel);
+    border: 1px solid var(--rule-2);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .panel :global(picture) { width: 100%; height: 100%; display: block; }
+  .panel :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .panel.cover { padding: 0; }
+  .panel.cover :global(img) { object-fit: cover; }
+  .meta { font: 400 12px var(--mono); color: var(--accent); }
+  .title { font-size: var(--ts); line-height: 1.2; margin-top: -4px; }
+  .ro { font-size: 15px; font-style: italic; color: var(--muted); margin-top: -6px; }
+  .fmt { font: 400 11px var(--mono); color: var(--muted); margin-top: -2px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 4px; }
+  .badge { font: 400 10.5px var(--mono); padding: 3px 6px; border: 1px solid var(--chip); color: var(--ink-2); }
+
+  @media (max-width: 720px) {
+    .card { gap: 5px; }
+    .panel { height: min(var(--h), 150px); padding: 8px; }
+    .meta { font-size: 11px; }
+    .title { font-size: 16px; margin-top: 0; }
+    .ro, .badges { display: none; }
+  }
+</style>

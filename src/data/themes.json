@@ -1,0 +1,9 @@
+{
+  "_readme": "Theme-page copy (design 3a). One page per theme at /collection/theme/<id>/. hero = issue '<year>/<slug>' whose main image is shown.",
+  "space": { "intro": "From Luna 4 to the last Apollo mission: Romania's space issues as full sheets, blocks and souvenir sheets.", "hero": "1972/end-of-the-apollo-programme", "ctaHeading": "Collecting space topicals?", "ctaButton": "Email about space issues" },
+  "olympics": { "intro": "Tokyo, Grenoble, Mexico City, Sapporo and Munich: Olympic issues as souvenir sheets and full sheets, including an envelope of 29 Grenoble souvenir sheets.", "hero": "1968/grenoble-winter-olympics", "ctaHeading": "Collecting Olympic issues?", "ctaButton": "Email about Olympic issues" },
+  "sport": { "intro": "Shooting, wrestling, football, chess, boxing and water sports, including the European Shooting Championships in perforated and imperforate blocks.", "hero": "1965/european-shooting-championships", "ctaHeading": "Collecting sport topicals?", "ctaButton": "Email about sport issues" },
+  "art": { "intro": "Sculpture, frescoes and painting on stamps: Brâncuși, Voroneț, Luchian, Miró, Venice and the art reproduction series.", "hero": "1969/art-reproductions-nudes", "ctaHeading": "Collecting art on stamps?", "ctaButton": "Email about art issues" },
+  "flora-fauna": { "intro": "Flowers, birds, fish and animals, from the Bucharest Botanical Garden centenary to the rare flowers and young animals of 1972.", "hero": "1972/rare-flowers", "ctaHeading": "Collecting flora and fauna?", "ctaButton": "Email about flora and fauna issues" },
+  "anniversaries": { "intro": "Cultural and historical anniversaries, from Caragiale and Alecsandri to the union of Transylvania and Dimitrie Cantemir.", "hero": "1973/dimitrie-cantemir-300-years", "ctaHeading": "Interested in the anniversary issues?", "ctaButton": "Email about anniversary issues" }
+}
