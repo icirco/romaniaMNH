@@ -19,6 +19,22 @@ export const sections: { path: string; title: string; description: string }[] = 
     description: 'One page per year at /collection/<year>/ with the issues held and a short summary.',
   },
   {
+    path: '/highlights/',
+    title: 'Highlights',
+    description: 'The items an expert checks first: perforated and imperforate pairs, souvenir sheets in quantity, art and space.',
+  },
+  {
+    path: '/gallery/',
+    title: 'Gallery',
+    description: 'Every stamp photograph in the collection, filterable by theme.',
+  },
+  {
+    path: '/inventory/',
+    title: 'Inventory',
+    description:
+      'Searchable table of every documented issue. Downloads: /downloads/romania-mnh-inventory.csv, .xlsx and .pdf.',
+  },
+  {
     path: '/collection/theme/space/',
     title: 'Theme pages',
     description: 'Space, Olympics, sport, art, flora and fauna, and anniversaries, at /collection/theme/<theme>/.',

@@ -20,7 +20,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@expo-google-fonts/ibm-plex-mono": "^0.4.2",
+    "@expo-google-fonts/newsreader": "^0.4.1",
+    "@types/pdfkit": "^0.17.7",
     "exceljs": "^4.4.0",
+    "pdfkit": "^0.21.0",
     "typescript": "^6.0.3"
   }
 }
