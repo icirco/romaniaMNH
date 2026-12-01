@@ -1,0 +1,170 @@
+---
+import { Picture } from 'astro:assets';
+import cover from '../../assets/img/1971-price-list-cover.jpg';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE_URL } from '../../config/site';
+import { YEARS as COLLECTION_YEARS } from '../../lib/collection';
+import {
+  years,
+  entriesForYear,
+  heldIssueUrl,
+  pageImage,
+  pageUrl,
+  yearUrl,
+  typeLabel,
+  CITATION,
+} from '../../lib/pricelist';
+
+export function getStaticPaths() {
+  return years.map((y) => ({ params: { year: y }, props: { year: y } }));
+}
+interface Props {
+  year: string;
+}
+const { year } = Astro.props;
+const rows = entriesForYear(year);
+const pages = [...new Set(rows.map((r) => r.page))].sort((a, b) => a - b);
+const nums = rows.map((r) => r.no).filter((n) => /^\d+$/.test(n));
+const range = nums.length ? (nums[0] === nums.at(-1) ? `List no. ${nums[0]}` : `List nos. ${nums[0]} to ${nums.at(-1)}`) : '';
+const pageText = pages.length === 1 ? `page ${pages[0]}` : `pages ${pages.slice(0, -1).join(', ')} and ${pages.at(-1)}`;
+const idx = years.indexOf(year);
+const prev = idx > 0 ? years[idx - 1] : null;
+const next = idx < years.length - 1 ? years[idx + 1] : null;
+const inCollection = COLLECTION_YEARS.includes(Number(year));
+const url = `${SITE_URL}${yearUrl(year)}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: `1971 Filatelia price list: ${year} issues`,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    citation: CITATION,
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+];
+---
+
+<BaseLayout
+  title={`Romania ${year} stamps in the 1971 Filatelia price list | Romania MNH`}
+  description={`Romanian ${year} issues as listed in the 1971 Filatelia price list (Lista de prețuri): ${rows.length} entries, ${range.toLowerCase()}, with the page scans.`.slice(0, 160)}
+  ogImage={cover}
+  jsonLd={jsonLd}
+  cta={false}
+>
+  <nav class="yearstrip" aria-label="Years in the price list">
+    <div class="wrap strip">
+      {years.map((y) => <a href={yearUrl(y)} aria-current={y === year ? 'page' : undefined}>{y}</a>)}
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <section class="head">
+      <div class="text">
+        <Breadcrumbs items={[{ label: '1971 price list', href: '/price-list-1971/' }, { label: year }]} />
+        <h1>1971 price list: {year} issues</h1>
+        <p class="lede">{range}{range ? ', ' : ''}{pageText}. Issues held in this collection link to their page.</p>
+      </div>
+      <a class="link" href={pageUrl(pages[0] ?? 1)}>Open page viewer →</a>
+    </section>
+
+    <section class="body">
+      <table class="pl">
+        <thead>
+          <tr><th scope="col">No.</th><th scope="col">As printed</th><th scope="col">English</th><th scope="col">In collection</th><th scope="col">Page</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class:list={{ held: r.held }}>
+              <td class="no">{r.no}</td>
+              <td lang="ro">{r.printed}<span class="type">{r.type && r.type !== 'perf' ? ` · ${typeLabel(r.type)}` : ''}</span></td>
+              <td class="en">{r.english}</td>
+              <td class="held-cell">{heldIssueUrl(r) ? <a href={heldIssueUrl(r)}>Issue page →</a> : r.circled ? 'Marked' : ''}</td>
+              <td class="mono"><a href={pageUrl(r.page)}>{r.page}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="scans">
+        {pages.map((p) => (
+          <figure>
+            <a href={pageUrl(p)}>
+              <Picture src={pageImage(p)} alt={`1971 Filatelia price list, page ${p}`} formats={['webp']} widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 480px" quality={72} />
+            </a>
+            <figcaption>Page {p} · open in the page viewer to zoom</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next year">
+      {prev ? <a href={yearUrl(prev)}><span class="k">← Previous year</span><span class="y">{prev}</span></a> : <span />}
+      {next ? <a href={yearUrl(next)}><span class="k">Next year →</span><span class="y">{next}</span></a> : <span />}
+      {inCollection && (
+        <div class="ask">
+          <span>See the {year} issues held here</span>
+          <a class="btn btn--primary" href={`/collection/${year}/`}>Collection: {year}</a>
+        </div>
+      )}
+    </nav>
+    <p class="doc-note">Historical 1971 state list, shown as a document. Nothing on this site is priced or offered for sale. · Transcription CC BY 4.0</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .yearstrip { border-bottom: 1px solid var(--rule); }
+  .strip { display: flex; gap: 4px; overflow-x: auto; }
+  .strip a { padding: 14px 10px 12px; font: 500 13px var(--mono); color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; flex: none; }
+  .strip a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--ink); }
+
+  .head { padding-top: 40px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  .text { display: flex; flex-direction: column; gap: 10px; }
+  h1 { font-size: 46px; }
+  .lede { font-size: 18px; color: var(--ink-3); }
+  .head .link { white-space: nowrap; }
+
+  .body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; padding-top: 28px; align-items: start; }
+  .pl { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .pl th { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); font: 500 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .pl td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .pl a { text-decoration: none; }
+  .pl a:hover { text-decoration: underline; opacity: 1; }
+  .no { font: 500 13px var(--mono); }
+  .type { color: var(--muted); font-size: 14px; }
+  .en { color: var(--ink-3); }
+  .held-cell { font: 400 12px var(--mono); color: var(--accent); white-space: nowrap; }
+  .held-cell a { color: var(--accent); }
+  .mono { font: 400 13px var(--mono); }
+  tr.held { background: var(--accent-bg); }
+
+  .scans { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 20px; }
+  figure { display: flex; flex-direction: column; gap: 8px; }
+  figure :global(img) { width: 100%; height: auto; border: 1px solid var(--rule-2); background: var(--panel); }
+  figcaption { font: 400 12px var(--mono); color: var(--muted); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr 1.3fr; margin-top: 56px; border-top: 1px solid var(--ink); }
+  .pager a { text-decoration: none; padding: 22px 0; display: flex; flex-direction: column; gap: 4px; }
+  .k { font: 400 12px var(--mono); color: var(--muted); }
+  .y { font-size: 28px; }
+  .ask { padding: 22px 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: 19px; }
+  .ask .btn { font-size: 13px; padding: 13px 20px; }
+  .doc-note { margin-top: 32px; font: 400 12px var(--mono); color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .strip { padding-inline: var(--pad); }
+    .strip a { min-height: 44px; display: flex; align-items: center; }
+    .head { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 24px; }
+    h1 { font-size: 30px; }
+    .lede { font-size: 16px; }
+    .body { grid-template-columns: 1fr; gap: 28px; }
+    .pl { font-size: 15px; }
+    .pl th:nth-child(3), .pl td:nth-child(3) { display: none; }
+    .scans { position: static; }
+    .pager { grid-template-columns: 1fr 1fr; }
+    .ask { grid-column: 1 / -1; border-top: 1px solid var(--rule); align-items: stretch; }
+    .ask .btn { padding: 15px; }
+  }
+</style>

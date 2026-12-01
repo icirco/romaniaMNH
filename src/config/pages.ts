@@ -50,6 +50,12 @@ export const sections: { path: string; title: string; description: string }[] = 
     description: 'How to reach the owner: email info@romaniamnh.com. No phone, no visits, no contact form.',
   },
   {
+    path: '/price-list-1971/',
+    title: '1971 Filatelia price list (free reference)',
+    description:
+      'Transcription of the official 1971 Romanian state stamp price list (Lista de prețuri, Întreprinderea Filatelia), with year views at /price-list-1971/<year>/ and all 68 page scans at /price-list-1971/page-<n>/. Downloads with prices: /downloads/filatelia-1971-price-list-transcription.csv and .xlsx; scan: /downloads/filatelia-lista-de-preturi-1971.pdf. Licence CC BY 4.0.',
+  },
+  {
     path: '/collection/theme/space/',
     title: 'Theme pages',
     description: 'Space, Olympics, sport, art, flora and fauna, and anniversaries, at /collection/theme/<theme>/.',
