@@ -1,0 +1,62 @@
+---
+import { useStrings } from '../i18n';
+import { EMAIL, mailto, DEFAULT_SUBJECT } from '../config/site';
+
+interface Props {
+  /** Mailto subject for this page, e.g. "Romania MNH - 1965 issues". */
+  subject?: string;
+  heading?: string;
+  body?: string;
+}
+const t = useStrings();
+const { subject = DEFAULT_SUBJECT, heading = t.cta.heading, body = t.cta.body } = Astro.props;
+---
+
+<section class="wrap cta-outer" aria-labelledby="cta-heading">
+  <div class="cta">
+    <div class="text">
+      <h2 id="cta-heading">{heading}</h2>
+      <p>{body}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn--light big" href={mailto(subject)}>
+        <span class="desk">Email {EMAIL}</span><span class="mob">{t.cta.emailButton}</span>
+      </a>
+      <a class="dl" href="/inventory/">
+        <span class="desk">{t.cta.downloadInventory}</span><span class="mob">{t.cta.downloadInventoryShort}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-outer { margin-top: 72px; }
+  .cta {
+    background: var(--ink);
+    color: var(--on-ink);
+    padding: 56px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .text { display: flex; flex-direction: column; gap: 12px; }
+  h2 { font-size: 38px; letter-spacing: -.01em; }
+  p { font-size: 18px; color: var(--on-ink-muted); }
+  .actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .big { padding: 16px 24px; font-size: 15px; }
+  .dl { font: 400 13px var(--mono); color: var(--on-ink-muted); text-underline-offset: 4px; }
+  .mob { display: none; }
+
+  @media (max-width: 720px) {
+    .cta-outer { margin-top: 32px; padding-inline: 0; }
+    .cta { grid-template-columns: 1fr; padding: 32px 20px; gap: 14px; }
+    h2 { font-size: 28px; }
+    .text p { display: none; }
+    .actions { align-items: stretch; text-align: center; }
+    .big { font-size: 14px; padding: 15px 18px; }
+    .dl { font-size: 12px; padding-block: 12px; }
+    .desk { display: none; }
+    .mob { display: inline; }
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+import { useStrings } from '../i18n';
+import { mailto } from '../config/site';
+
+const t = useStrings();
+const path = Astro.url.pathname;
+
+const items = [
+  { href: '/collection/', label: t.nav.collection },
+  { href: '/highlights/', label: t.nav.highlights },
+  { href: '/gallery/', label: t.nav.gallery },
+  { href: '/inventory/', label: t.nav.inventory },
+];
+const isCurrent = (href: string) => path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="bar wrap">
+    <a href="/" class="brand" aria-label={`${t.site.name}, ${t.nav.home}`}>
+      <span class="wordmark">{t.site.name}</span>
+      <span class="years">{t.site.years}</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label={t.nav.label}>
+      {items.map((i) => (
+        <a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</a>
+      ))}
+      <a class="contact" href={mailto()}>{t.nav.contact}</a>
+    </nav>
+
+    <div class="nav-mobile">
+      <a class="contact" href={mailto()}>{t.nav.contact}</a>
+      <button class="burger" type="button" aria-label={t.nav.menu} aria-haspopup="dialog" data-menu-open>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <dialog class="menu" aria-label={t.nav.menu} data-menu>
+    <div class="menu-top">
+      <span class="wordmark">{t.site.name}</span>
+      <button class="close" type="button" aria-label={t.nav.closeMenu} data-menu-close>×</button>
+    </div>
+    <nav aria-label={t.nav.label}>
+      <a href="/">{t.nav.home}</a>
+      {items.map((i) => (
+        <a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</a>
+      ))}
+      <a href="/contact/">{t.nav.contact}</a>
+    </nav>
+  </dialog>
+</header>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-menu]');
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => dlg?.showModal());
+  document.querySelector('[data-menu-close]')?.addEventListener('click', () => dlg?.close());
+  dlg?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dlg.close()));
+</script>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--rule); }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 22px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .wordmark { font-size: 24px; font-weight: 500; letter-spacing: -.01em; }
+  .years { font: 400 12px var(--mono); color: var(--muted); }
+
+  .nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font: 400 14px var(--mono);
+    color: var(--ink-2);
+  }
+  .nav-desktop a { text-decoration: none; }
+  .nav-desktop a[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .contact {
+    text-decoration: none;
+    padding: 9px 16px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+  }
+
+  .nav-mobile { display: none; align-items: center; gap: 6px; }
+  .nav-mobile .contact { font: 500 12px var(--mono); padding: 12px; min-height: 44px; display: inline-flex; align-items: center; }
+  .burger {
+    width: 44px; height: 44px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+    background: none; border: 0; padding: 0; cursor: pointer;
+  }
+  .burger span { width: 20px; height: 1.5px; background: var(--ink); }
+
+  .menu {
+    width: 100%; max-width: none;
+    height: 100%; max-height: none;
+    margin: 0; padding: 16px 20px;
+    border: 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .menu::backdrop { background: var(--paper); }
+  .menu-top { display: flex; align-items: center; justify-content: space-between; }
+  .menu-top .wordmark { font-size: 20px; }
+  .close {
+    width: 44px; height: 44px;
+    background: none; border: 0; cursor: pointer;
+    font: 400 32px/1 var(--serif); color: var(--ink);
+  }
+  .menu nav { display: flex; flex-direction: column; margin-top: 24px; border-top: 1px solid var(--ink); }
+  .menu nav a {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 26px;
+    text-decoration: none;
+  }
+  .menu nav a[aria-current='page'] { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .nav-desktop { display: none; }
+    .nav-mobile { display: flex; }
+    .bar { padding-block: 16px; }
+    .wordmark { font-size: 20px; }
+    .brand .years { display: none; }
+  }
+</style>

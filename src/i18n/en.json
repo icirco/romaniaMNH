@@ -1,0 +1,63 @@
+{
+  "site": {
+    "name": "Romania MNH",
+    "years": "1960–1973",
+    "defaultTitle": "Romania MNH 1960–1973 - A Collection Untouched Since Issue",
+    "defaultDescription": "A mint, never-hinged Romanian stamp collection, 1960–1973: full sheets, blocks and souvenir sheets kept untouched in the collector's envelopes.",
+    "titleSuffix": "Romania MNH 1960–1973"
+  },
+  "nav": {
+    "label": "Main",
+    "collection": "Collection",
+    "highlights": "Highlights",
+    "gallery": "Gallery",
+    "inventory": "Inventory",
+    "contact": "Contact",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "home": "Home",
+    "skip": "Skip to content"
+  },
+  "footer": {
+    "disclaimer": "Sample-based estimate, not a census. Images © owner, may be shared with a link back.",
+    "lastUpdated": "Last updated",
+    "provenance": "Provenance",
+    "sizeCondition": "Size & condition",
+    "priceList": "1971 price list",
+    "impressum": "Impressum",
+    "privacy": "Privacy",
+    "secondary": "More"
+  },
+  "sample": {
+    "full": "This site shows a sample. Some envelopes are unopened, opened ones hold more than was photographed, and most items exist in several copies.",
+    "short": "This site shows a sample. Some envelopes are unopened, and most items exist in several copies.",
+    "label": "Documented in sample"
+  },
+  "cta": {
+    "heading": "Interested in the collection?",
+    "body": "Collectors, auction houses and dealers welcome. Replies usually within a few days.",
+    "emailButton": "Email the owner",
+    "downloadInventory": "Download the inventory (CSV · XLSX · PDF)",
+    "downloadInventoryShort": "Download the inventory"
+  },
+  "home": {
+    "eyebrow": "Mint · never hinged · 1960–1973",
+    "h1": "Extensive Romanian MNH collection, 1960–1973",
+    "lede": "Full sheets, blocks and souvenir sheets, bought at issue and kept in the collector's original envelopes.",
+    "ledeMobile": "Full sheets, blocks and souvenir sheets in the collector's original envelopes.",
+    "browseByYear": "Browse by year",
+    "emailOwner": "Email the owner →",
+    "heroAlt": "Stack of labelled issue envelopes and folders holding the collection",
+    "heroCaption": "The collection today: one envelope per issue, with folders and sheets below.",
+    "allIssues": "All issues, filterable →",
+    "highlights": "Highlights",
+    "allHighlights": "All highlights →",
+    "issuesSuffix": "issues",
+    "provenanceEyebrow": "Provenance",
+    "provenanceText": "Between 1960 and 1973 a young Romanian collector bought new stamps as they were issued and filed each issue in a labelled envelope. With the birth of his first child he stopped, locked the collection in a cabinet and never mentioned it again. His family opened it more than fifty years later.",
+    "provenanceTextShort": "A young collector filed every issue in a labelled envelope, then locked the collection away when his first child was born. His family opened it fifty years later.",
+    "provenanceLink": "Read the provenance →",
+    "labelAlt": "Hand-written envelope label, Grenoble 1968, 29 souvenir sheets",
+    "envelopeAlt": "Issue envelope labelled Costume Nationale II, 1969, no. 859"
+  }
+}

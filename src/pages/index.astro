@@ -1,0 +1,356 @@
+---
+import { Picture, Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useStrings } from '../i18n';
+import { mailto, SITE_URL, EMAIL } from '../config/site';
+import { facts, years, highlights } from '../data/home';
+import hero from '../assets/img/hero-stack-box.jpg';
+import grenobleLabel from '../assets/img/1968-grenoble-label.jpg';
+import envelopeBox from '../assets/img/hero-envelope-box.jpg';
+
+const t = useStrings();
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: t.site.name,
+    url: `${SITE_URL}/`,
+    inLanguage: 'en',
+    description: t.site.defaultDescription,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: t.site.name,
+    url: `${SITE_URL}/`,
+    email: EMAIL,
+  },
+];
+---
+
+<BaseLayout jsonLd={jsonLd} ogImageAlt={t.home.heroAlt}>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <span class="eyebrow">{t.home.eyebrow}</span>
+      <h1>{t.home.h1}</h1>
+      <p class="lede"><span class="desk">{t.home.lede}</span><span class="mob">{t.home.ledeMobile}</span></p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="/collection/">{t.home.browseByYear}</a>
+        <a class="link email" href={mailto()}>{t.home.emailOwner}</a>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <Picture
+        src={hero}
+        alt={t.home.heroAlt}
+        formats={['avif', 'webp']}
+        widths={[400, 800, 1400]}
+        sizes="(max-width: 900px) 100vw, 640px"
+        loading="eager"
+        fetchpriority="high"
+        quality={70}
+      />
+      <figcaption>{t.home.heroCaption}</figcaption>
+    </figure>
+  </section>
+
+  <div class="wrap">
+    <dl class="facts">
+      {facts.map((f) => (
+        <div class="fact">
+          <dt class="l">{f.l}</dt>
+          <dd class="v">{f.v}</dd>
+          <dd class="tag">{t.sample.label}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="tag tag--mobile">{t.sample.label}</p>
+  </div>
+
+  <section class="wrap section" aria-labelledby="years-h">
+    <div class="section-head">
+      <h2 id="years-h">{t.home.browseByYear}</h2>
+      <a class="link" href="/collection/">{t.home.allIssues}</a>
+    </div>
+    <ol class="years">
+      {years.map((yr) => (
+        <li>
+          <a href={`/collection/${yr.y}/`}>
+            <Image
+              src={yr.img}
+              alt=""
+              widths={[160, 320]}
+              sizes="(max-width: 900px) 0px, 80px"
+              format="webp"
+              quality={65}
+              class="thumb"
+            />
+            <span class="y">{yr.y}</span>
+            <span class="n">{yr.n} {t.home.issuesSuffix}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="hl-h">
+    <div class="section-head">
+      <h2 id="hl-h">{t.home.highlights}</h2>
+      <a class="link" href="/highlights/">{t.home.allHighlights}</a>
+    </div>
+    <ul class="highlights">
+      {highlights.map((h) => (
+        <li>
+          <a href="/highlights/">
+            <div class="panel">
+              <Picture
+                src={h.img}
+                alt={h.alt}
+                formats={['avif', 'webp']}
+                widths={[400, 800]}
+                sizes="(max-width: 900px) 250px, 380px"
+                quality={70}
+              />
+            </div>
+            <span class="meta">{h.y} · {h.fmt}</span>
+            <span class="title">{h.t}</span>
+            <span class="ro" lang="ro">{h.ro}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap provenance" aria-labelledby="prov-h">
+    <Picture
+      src={grenobleLabel}
+      alt={t.home.labelAlt}
+      formats={['avif', 'webp']}
+      widths={[400, 800]}
+      sizes="(max-width: 900px) 100vw, 360px"
+      quality={70}
+      class="prov-img prov-img--label"
+    />
+    <Picture
+      src={envelopeBox}
+      alt={t.home.envelopeAlt}
+      formats={['avif', 'webp']}
+      widths={[400, 800]}
+      sizes="360px"
+      quality={70}
+      class="prov-img prov-img--envelope"
+    />
+    <div class="prov-text">
+      <h2 id="prov-h" class="eyebrow">{t.home.provenanceEyebrow}</h2>
+      <p><span class="desk">{t.home.provenanceText}</span><span class="mob">{t.home.provenanceTextShort}</span></p>
+      <a class="link" href="/provenance/">{t.home.provenanceLink}</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="sample">{t.sample.full}</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .mob { display: none; }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 56px;
+    padding-top: 64px;
+    padding-bottom: 56px;
+    align-items: end;
+  }
+  .hero-text { display: flex; flex-direction: column; gap: 26px; padding-bottom: 8px; }
+  h1 { font-size: 58px; line-height: 1.02; }
+  .lede { font-size: 20px; line-height: 1.45; color: var(--ink-3); }
+  .hero-actions { display: flex; gap: 14px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+  .email { font-size: 14px; padding: 14px 8px; }
+  .hero-fig { display: flex; flex-direction: column; gap: 10px; }
+  .hero-fig :global(img) {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    object-position: 50% 40%;
+    border-radius: var(--radius);
+  }
+  figcaption { font: 400 12px var(--mono); color: var(--muted); }
+
+  /* Facts */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+  .fact { padding: 26px 24px 24px 0; display: flex; flex-direction: column; gap: 6px; }
+  .fact dd { margin: 0; }
+  .v { order: -1; font-size: 40px; line-height: 1; letter-spacing: -.02em; }
+  .l { font-size: 17px; color: var(--ink-2); }
+  .tag {
+    font: 400 11px var(--mono);
+    color: var(--muted-2);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .tag--mobile { display: none; }
+
+  /* Sections */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+  .section-head h2 { font-size: 34px; letter-spacing: -.01em; }
+  .section { padding-top: 72px; }
+  .section + .section { padding-top: 80px; }
+
+  /* Year strip */
+  .years {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 8px;
+  }
+  .years a { text-decoration: none; display: flex; flex-direction: column; gap: 8px; }
+  .years :global(.thumb) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: #fff;
+    border: 1px solid var(--rule);
+  }
+  .y { font: 500 15px var(--mono); }
+  .n { font: 400 11px var(--mono); color: var(--muted); margin-top: -6px; }
+
+  /* Highlights */
+  .highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 28px;
+  }
+  .highlights a { text-decoration: none; display: flex; flex-direction: column; gap: 12px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--rule-2);
+    padding: 22px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .panel :global(picture), .panel :global(img) { width: 100%; height: 100%; }
+  .panel :global(img) { object-fit: contain; }
+  .meta { font: 400 12px var(--mono); color: var(--accent); }
+  .title { font-size: 22px; line-height: 1.2; margin-top: -4px; }
+  .ro { font-size: 16px; font-style: italic; color: var(--muted); margin-top: -6px; }
+
+  /* Provenance teaser */
+  .provenance {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 28px;
+    padding-top: 88px;
+    align-items: end;
+  }
+  .provenance :global(.prov-img) { width: 100%; height: 300px; object-fit: cover; }
+  .provenance :global(.prov-img--label) { object-position: 45% 50%; }
+  .provenance :global(.prov-img--envelope) { object-position: 40% 50%; }
+  .prov-text { display: flex; flex-direction: column; gap: 18px; }
+  .prov-text p { font-size: 21px; line-height: 1.45; }
+
+  .sample {
+    margin-top: 72px;
+    padding: 22px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--ink-3);
+  }
+
+  /* Tablet */
+  @media (max-width: 1100px) {
+    h1 { font-size: 48px; }
+    .years { grid-template-columns: repeat(7, 1fr); row-gap: 20px; }
+  }
+
+  /* Mobile (design 1a, 390) */
+  @media (max-width: 900px) {
+    .desk { display: none; }
+    .mob { display: inline; }
+
+    .hero { grid-template-columns: 1fr; gap: 0; padding-block: 0; }
+    .hero-fig { order: -1; margin-inline: calc(-1 * var(--pad)); }
+    .hero-fig :global(img) { height: 260px; border-radius: 0; }
+    .hero-fig figcaption { display: none; }
+    .hero-text { gap: 16px; padding: 26px 0 28px; }
+    .eyebrow { font-size: 11px; }
+    h1 { font-size: 36px; line-height: 1.05; }
+    .lede { font-size: 17px; }
+    .hero-actions { flex-direction: column; align-items: stretch; margin-top: 0; }
+    .hero-actions .btn { padding: 15px 18px; }
+    .email { display: none; }
+
+    .facts { grid-template-columns: 1fr 1fr; border-bottom: 0; }
+    .fact { padding: 16px 0; border-bottom: 1px solid var(--rule); gap: 2px; }
+    .v { font-size: 28px; }
+    .l { font-size: 14px; }
+    .fact .tag { display: none; }
+    .tag--mobile { display: block; margin-top: 8px; font-size: 10px; }
+
+    .section, .section + .section { padding-top: 40px; }
+    .section-head { padding-bottom: 14px; }
+    .section-head h2 { font-size: 26px; }
+    .section-head .link { display: none; }
+
+    .years {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .years li { background: var(--paper); }
+    .years a { padding: 12px 8px; min-height: 44px; gap: 2px; }
+    .years :global(.thumb) { display: none; }
+    .n { font-size: 10px; margin-top: 0; }
+
+    .highlights {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--pad);
+      margin-inline: calc(-1 * var(--pad));
+      padding: 0 var(--pad) 4px;
+    }
+    .highlights li { flex: none; width: 250px; scroll-snap-align: start; }
+    .highlights a { gap: 8px; }
+    .panel { height: 220px; padding: 14px; }
+    .meta { font-size: 11px; }
+    .title { font-size: 19px; margin-top: 0; }
+    .ro { display: none; }
+
+    .provenance { grid-template-columns: 1fr; gap: 12px; padding-top: 40px; }
+    .provenance :global(.prov-img--label) { height: 180px; order: 1; }
+    .provenance :global(.prov-img--envelope) { display: none; }
+    .prov-text { display: contents; }
+    .prov-text h2 { order: 0; font-size: 11px; }
+    .prov-text p { order: 2; font-size: 17px; }
+    .prov-text .link { order: 3; }
+
+    .sample { margin-top: 32px; padding: 16px 0; font-size: 15px; }
+  }
+</style>

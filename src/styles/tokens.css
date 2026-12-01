@@ -1,0 +1,31 @@
+:root {
+  /* Colour */
+  --paper: #f6f3ec;      /* page background */
+  --panel: #fffdf8;      /* image panels */
+  --ink: #1f1c17;        /* text, primary buttons, CTA band */
+  --ink-2: #3d382f;      /* nav, secondary text */
+  --ink-3: #4a443a;      /* intro paragraphs */
+  --muted: #6f675a;      /* breadcrumbs, captions, mono meta */
+  --muted-2: #8a8273;
+  --rule: #ddd6c8;       /* hairlines */
+  --rule-2: #e4ddcf;     /* panel borders */
+  --chip: #cfc6b5;       /* chip / input borders */
+  --hover: #efebe2;
+  --accent: #9a3b26;     /* oxblood: eyebrow labels, meta line, held-marks */
+  --accent-bg: #f3eadb;  /* highlighted price-list row */
+  --on-ink: #f6f3ec;
+  --on-ink-muted: #cfc8ba;
+
+  /* Type */
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Layout */
+  --content: 1280px;
+  --pad: 56px;
+  --radius: 2px;
+}
+
+@media (max-width: 720px) {
+  :root { --pad: 20px; }
+}

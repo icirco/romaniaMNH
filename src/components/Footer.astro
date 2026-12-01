@@ -1,0 +1,50 @@
+---
+import { useStrings } from '../i18n';
+import { EMAIL, LAST_UPDATED } from '../config/site';
+
+const t = useStrings();
+---
+
+<footer class="site-footer wrap">
+  <p class="about">
+    <span class="sample">{t.sample.full}</span>
+    {t.footer.disclaimer} {t.footer.lastUpdated} {LAST_UPDATED}.
+  </p>
+  <nav aria-label={t.footer.secondary} class="col">
+    <a href="/provenance/">{t.footer.provenance}</a>
+    <a href="/about-the-collection/">{t.footer.sizeCondition}</a>
+    <a href="/price-list-1971/">{t.footer.priceList}</a>
+  </nav>
+  <div class="col">
+    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    <a href="/impressum/">{t.footer.impressum}</a>
+    <a href="/privacy/">{t.footer.privacy}</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 44px;
+    font: 400 12px/1.7 var(--mono);
+    color: var(--muted);
+  }
+  .sample { display: block; margin-bottom: 8px; }
+  .col { display: flex; flex-direction: column; }
+  .col a { text-decoration: none; padding-block: 2px; }
+
+  @media (max-width: 720px) {
+    .site-footer {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding-top: 24px;
+      padding-bottom: 28px;
+      font-size: 11px;
+    }
+    .about { grid-column: 1 / -1; }
+    .col a { padding-block: 10px; }
+  }
+</style>
