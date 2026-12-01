@@ -126,7 +126,7 @@ ws.eachRow((row, n) => {
   for (const extra of manifest[`${year}/${slug}`] ?? []) {
     images.push({ ...extra, alt: `Romania ${year} ${ed.en}, ${lowerFirst(extra.caption)}` });
   }
-  if (!images.length && !ed.noImage) fail(`${key}: no images (set "noImage": true if none can be published yet)`);
+  if (!images.length) fail(`${key}: no images. Every issue needs at least one photo (add one to "img" or a crop to data/image-crops.json)`);
 
   const record = {
     slug,

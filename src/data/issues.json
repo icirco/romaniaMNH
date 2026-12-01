@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T18:52:13.426Z",
+  "generated": "2026-12-01T19:10:42.613Z",
   "source": "Stamp-Collection-Inventory.xlsx",
   "count": 99,
   "issues": [
@@ -744,7 +744,7 @@
           "alt": "Romania 1965 European Shooting Championships, perforated block of four"
         },
         {
-          "src": "issues/1965-shooting-envelope.jpg",
+          "src": "img/1965-shooting-label.jpg",
           "kind": "envelope",
           "caption": "Original envelope with the collector's label",
           "alt": "Romania 1965 European Shooting Championships, original envelope with the collector's label"
@@ -1035,7 +1035,7 @@
       "yearInferred": false,
       "images": [
         {
-          "src": "issues/1966-cultural-envelope.jpg",
+          "src": "img/c/1966-cultural.jpg",
           "kind": "envelope",
           "caption": "Original envelope with the collector's label",
           "alt": "Romania 1966 Cultural anniversaries I, original envelope with the collector's label"
@@ -1189,7 +1189,7 @@
       "yearInferred": false,
       "images": [
         {
-          "src": "issues/1967-birds-prey-envelope.jpg",
+          "src": "img/c/1967-birds-prey.jpg",
           "kind": "envelope",
           "caption": "Original envelope with the collector's label",
           "alt": "Romania 1967 Birds of prey, original envelope with the collector's label"
@@ -1465,7 +1465,7 @@
       "yearInferred": false,
       "images": [
         {
-          "src": "issues/1968-1848-envelope.jpg",
+          "src": "img/c/1968-1848.jpg",
           "kind": "envelope",
           "caption": "Original envelope with the collector's label",
           "alt": "Romania 1968 1848 Revolution, 120 years, original envelope with the collector's label"
@@ -2172,7 +2172,14 @@
       "envelopeOnly": true,
       "notes": "",
       "yearInferred": false,
-      "images": []
+      "images": [
+        {
+          "src": "issues/1971-cultural-envelope.jpg",
+          "kind": "envelope",
+          "caption": "Original envelope with the collector's label",
+          "alt": "Romania 1971 Cultural anniversaries, original envelope with the collector's label"
+        }
+      ]
     },
     {
       "slug": "flowers-from-botanical-gardens",
