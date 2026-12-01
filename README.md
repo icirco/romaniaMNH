@@ -25,7 +25,7 @@ npm run data     # Stamp-Collection-Inventory.xlsx + data/*.json -> src/data/iss
 ```
 
 - `data/issues-editorial.json`: one entry per inventory row (key `Year|Issue`): English and Romanian names, theme, images, public notes. The script fails if a row has no entry, an issue has no photo, a note mentions prices, or an image is missing.
-- `data/image-crops.json`: hand-set crops that zoom in on a label or item; a fingertip or a little background is fine when no better photo exists and `skipScans` (scans that duplicate a designer crop).
+- `data/image-crops.json`: hand-set crops that zoom in on a label or item (a fingertip or a little background is fine when no better photo exists), plus `skipScans`, the scans that duplicate a designer crop.
 - `data/image-captions.json`: captions for processed scans.
 - `src/data/highlights.json`: ordered highlights; `home` marks the six shown on the home page.
 - Originals never enter the repo; set `STAMPS_DIR` or `INVENTORY_XLSX` if they live elsewhere.
