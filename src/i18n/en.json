@@ -2,9 +2,10 @@
   "site": {
     "name": "Romania MNH",
     "years": "1960–1973",
-    "defaultTitle": "Romania MNH 1960–1973 - A Collection Untouched Since Issue",
-    "defaultDescription": "A mint, never-hinged Romanian stamp collection, 1960–1973: full sheets, blocks and souvenir sheets kept untouched in the collector's envelopes.",
-    "titleSuffix": "Romania MNH 1960–1973"
+    "defaultTitle": "Extensive Romanian MNH collection, 1960–1973",
+    "defaultDescription": "Mint, never-hinged Romanian stamps, 1960–1973: full sheets, blocks and souvenir sheets in the collector's original envelopes. About 100 issues documented.",
+    "titleSuffix": "Romania MNH",
+    "summary": "Romania MNH documents a private collection of mint, never-hinged (MNH) Romanian postage stamps issued between 1960 and 1973. The collector bought new issues as they appeared, often as full sheets, blocks of four and souvenir sheets, sometimes perforated and imperforate side by side, and filed each issue in its own hand-labelled envelope. The site shows a photographed sample, not a census. Nothing is for sale on the site; enquiries go to info@romaniamnh.com."
   },
   "nav": {
     "label": "Main",

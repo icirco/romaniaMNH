@@ -10,21 +10,54 @@ import envelopeBox from '../assets/img/hero-envelope-box.jpg';
 
 const t = useStrings();
 
+const orgId = `${SITE_URL}/#organization`;
+const siteId = `${SITE_URL}/#website`;
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: t.site.name,
-    url: `${SITE_URL}/`,
-    inLanguage: 'en',
-    description: t.site.defaultDescription,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: t.site.name,
-    url: `${SITE_URL}/`,
-    email: EMAIL,
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': siteId,
+        name: t.site.name,
+        alternateName: t.site.defaultTitle,
+        url: `${SITE_URL}/`,
+        inLanguage: 'en',
+        description: t.site.defaultDescription,
+        publisher: { '@id': orgId },
+      },
+      {
+        '@type': 'Organization',
+        '@id': orgId,
+        name: t.site.name,
+        url: `${SITE_URL}/`,
+        email: EMAIL,
+        description: t.site.summary,
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/#webpage`,
+        url: `${SITE_URL}/`,
+        name: t.site.defaultTitle,
+        description: t.site.defaultDescription,
+        inLanguage: 'en',
+        isPartOf: { '@id': siteId },
+        about: {
+          '@type': 'Thing',
+          name: 'Romanian postage stamps, 1960–1973',
+          description: 'Mint, never-hinged Romanian stamp issues: full sheets, blocks and souvenir sheets.',
+        },
+        keywords: 'Romanian stamps, Romania MNH, Romania mint stamps 1960s, Romania souvenir sheets, imperforate, full sheets, timbre romanesti, colite, Rumänien Briefmarken postfrisch',
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          contentUrl: new URL(hero.src, SITE_URL).href,
+          caption: t.home.heroCaption,
+          creditText: 'Romania MNH',
+          copyrightNotice: 'Images © owner, may be shared with a link back.',
+        },
+        dateModified: new Date().toISOString().slice(0, 10),
+      },
+    ],
   },
 ];
 ---
