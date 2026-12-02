@@ -139,19 +139,25 @@ export const issueSubject = (i: Issue) =>
   `Romania MNH - ${i.year} ${i.nameEn}${i.listNo1971 ? ` (${i.listNo1971.replace(' (probable)', '')})` : ''}`;
 
 /** <title> per README: "Romania {year} {nameEn} MNH - {formats} | Romania MNH". */
+/** README pattern; the brand suffix is dropped when the title would be too long. */
 export function issueTitle(i: Issue): string {
   const f = formatsPhrase(i);
-  return `Romania ${i.year} ${i.nameEn} MNH - ${f.charAt(0).toUpperCase() + f.slice(1)} | Romania MNH`;
+  const base = `Romania ${i.year} ${i.nameEn} MNH - ${f.charAt(0).toUpperCase() + f.slice(1)}`;
+  return base.length <= 72 ? `${base} | Romania MNH` : base;
 }
 
+/** 160 characters at most: drop the Romanian name, then the closing line, if needed. */
 export function issueDescription(i: Issue): string {
-  const parts = [
-    `Mint, never-hinged Romania ${i.year} ${i.nameEn} (${i.nameRo}): ${formatsPhrase(i)}`,
-    i.perforation === 'perf+imperf' ? ', perforated and imperforate' : i.perforation === 'imperf' ? ', imperforate' : '',
-    i.listNo1971 ? `, 1971 list no. ${i.listNo1971}` : '',
-    '. Photos and details from a private collection.',
+  const perf = i.perforation === 'perf+imperf' ? ', perforated and imperforate' : i.perforation === 'imperf' ? ', imperforate' : '';
+  const list = i.listNo1971 ? `, 1971 list no. ${i.listNo1971}` : '';
+  const tail = '. Photos and details from a private collection.';
+  const candidates = [
+    `Mint, never-hinged Romania ${i.year} ${i.nameEn} (${i.nameRo}): ${formatsPhrase(i)}${perf}${list}${tail}`,
+    `Mint, never-hinged Romania ${i.year} ${i.nameEn}: ${formatsPhrase(i)}${perf}${list}${tail}`,
+    `Mint, never-hinged Romania ${i.year} ${i.nameEn}: ${formatsPhrase(i)}${perf}${list}. Photos and details.`,
+    `Mint, never-hinged Romania ${i.year} ${i.nameEn}: ${formatsPhrase(i)}${perf}${list}.`,
   ];
-  return parts.join('');
+  return candidates.find((c) => c.length <= 160) ?? candidates.at(-1)!;
 }
 
 export interface Fact {

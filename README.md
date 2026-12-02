@@ -36,3 +36,15 @@ npm run data     # Stamp-Collection-Inventory.xlsx + data/*.json -> src/data/iss
 - `src/i18n/en.json` all UI and page copy (add `ro.json` / `de.json` later).
 - `src/config/site.ts` email, mailto helper, analytics slot (cookie-free, off by default).
 - `src/assets/img/` web-ready crops; Astro outputs AVIF/WebP/JPEG at build.
+
+## Checks before publishing
+
+```sh
+npm run check    # TypeScript / Astro diagnostics
+npm run build
+npm run audit    # every page: title, description, canonical, one h1, OG image, JSON-LD, img alt, no em-dash
+```
+
+- 1971 price list: transcription in `src/data/pricelist-1971.csv` (merge per-page batches with `npm run pricelist:merge -- <folder>`); page scans in `src/assets/pricelist/`.
+- Sitemaps: `sitemap-index.xml` (pages) and `sitemap-images.xml` (issue and document images), both listed in `robots.txt`.
+- Fonts in `src/assets/fonts/` are subset to the characters the site uses (Latin, Latin-1, Romanian) with the optical-size axis kept; re-subset if new scripts or symbols are added.

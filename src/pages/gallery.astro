@@ -25,6 +25,9 @@ const items = await Promise.all(
   ),
 );
 
+// CSS columns fill top to bottom: on a phone (2 columns) the top images are the first one and the one halfway through.
+const firstInColumn = new Set([0, Math.ceil(items.length / 2)]);
+
 const CHIPS: { id: Theme | ''; label: string }[] = [
   { id: '', label: 'All' },
   { id: 'art', label: 'Art' },
@@ -93,8 +96,9 @@ const jsonLd = [
             formats={['avif', 'webp']}
             widths={[400, 800]}
             sizes="(max-width: 720px) 45vw, 290px"
-            quality={66}
-            loading={i < 8 ? 'eager' : 'lazy'}
+            quality={58}
+            loading={firstInColumn.has(i) ? 'eager' : 'lazy'}
+            fetchpriority={firstInColumn.has(i) ? 'high' : 'auto'}
           />
         </button>
       ))}

@@ -46,7 +46,7 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title={'Romanian stamp price list 1971, Filatelia "Lista de prețuri": free transcription | Romania MNH'}
+  title={'Romanian stamp price list 1971 (Filatelia, Lista de prețuri) | Romania MNH'}
   description={`The official 1971 Filatelia price list (Lista de prețuri), Bucharest: ${entries.length ? `${entries.length} entries transcribed` : '68 page scans'}, searchable and free to cite. Download as CSV, XLSX or PDF.`}
   ogImage={cover}
   ogImageAlt="Cover of the 1971 Filatelia price list"
@@ -104,12 +104,12 @@ const jsonLd = [
                 class:list={{ held: r.held }}
                 data-search={[r.no, r.printed, r.english, r.year].join(' ').toLowerCase()}
               >
-                <td class="no"><span class="ring" aria-hidden="true" />{r.no}</td>
+                <td class="no">{r.no}</td>
                 <td lang="ro">{r.printed}</td>
                 <td class="en">
                   {heldIssueUrl(r) ? <a href={heldIssueUrl(r)}>{r.english}</a> : r.english}
                 </td>
-                <td class="mono">{/^\d{4}$/.test(r.year) ? <a href={yearUrl(r.year)}>{r.year}</a> : r.year}</td>
+                <td class="mono">{r.year}</td>
                 <td class="mono">{r.values}</td>
                 <td class="mono small">{typeLabel(r.type)}</td>
                 <td class="mono"><a href={pageUrl(r.page)}>{r.page}</a></td>
@@ -192,17 +192,18 @@ const jsonLd = [
   .scroller { margin-top: 16px; max-height: 760px; overflow: auto; border-bottom: 1px solid var(--rule); }
   .pl { width: 100%; border-collapse: collapse; font-size: 16px; }
   .pl th { position: sticky; top: 0; z-index: 1; background: var(--paper); text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); font: 500 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .pl tbody tr { content-visibility: auto; contain-intrinsic-size: auto 44px; }
   .pl td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
   .pl td a { text-decoration: none; }
   .pl td a:hover { text-decoration: underline; opacity: 1; }
   .no { font: 500 13px var(--mono); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
-  .ring { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid transparent; flex: none; }
+  .no::before { content: ''; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid transparent; flex: none; }
   .en { color: var(--ink-3); }
   .mono { font: 400 13px var(--mono); }
   .small { font-size: 12px; }
   .muted { color: var(--muted); font-size: 12px; }
   .pl.marks tr.held { background: var(--accent-bg); }
-  .pl.marks tr.held .ring { border-color: var(--accent); }
+  .pl.marks tr.held .no::before { border-color: var(--accent); }
   .empty, .pending { padding: 24px 0; font-style: italic; color: var(--muted); }
   .count { margin-top: 12px; color: var(--muted); }
 
